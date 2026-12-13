@@ -1,5 +1,7 @@
 # PHP Security Scanner | PHP Güvenlik Tarayıcısı
 
+![PHP Security Scanner | PHP Güvenlik Tarayıcısı — proje kapağı](docs/images/proje-kapak.jpg)
+
 [![PHP checks](https://github.com/ceviroyun-hue/Ceviroyun/actions/workflows/tests.yml/badge.svg)](https://github.com/ceviroyun-hue/Ceviroyun/actions/workflows/tests.yml)
 [MIT License](LICENSE)
 

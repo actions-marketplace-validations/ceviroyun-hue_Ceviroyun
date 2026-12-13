@@ -1,5 +1,7 @@
 # PHP Security Scanner – Türkçe rehber
 
+![PHP Security Scanner | PHP Güvenlik Tarayıcısı — proje kapağı](docs/images/proje-kapak.jpg)
+
 PHP 8.1+, cPanel ve paylaşımlı hosting için kendi sunucunuzda çalışan salt okunur güvenlik inceleme aracı. Temel yerel tarama veritabanı, Composer, API veya dış ağ bağlantısı gerektirmez.
 
 **Sürüm:** 1.2.0 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
