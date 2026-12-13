@@ -5,7 +5,7 @@ namespace PSS;
 
 final class Scanner
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.1.0';
     // Heuristics, not proof of exploitability. Do not include matched source in findings.
     private const RULES = [
         ['M001','high','shell','~\\b(?:eval|assert)\\s*\\(\\s*(?:base64_decode|gzinflate|gzuncompress|str_rot13)\\s*\\(~i'],
@@ -17,9 +17,12 @@ final class Scanner
         ['S003','high','include','~\\b(?:require|include)(?:_once)?\\s*\\(?\\s*\\$_(?:GET|POST|REQUEST|COOKIE)\\b~i'],
         ['S004','high','deserialize','~\\bunserialize\\s*\\(\\s*\\$_(?:GET|POST|REQUEST|COOKIE)\\b~i'],
         ['S005','medium','upload','~\\bmove_uploaded_file\\s*\\([^;\\r\\n]{0,500}\\$_FILES\\b~i'],
+        ['S006','high','file_access','~\\b(?:file_get_contents|file_put_contents|readfile|fopen|unlink|copy)\\s*\\(\\s*\\$_(?:GET|POST|REQUEST|COOKIE)\\b~i'],
         ['K001','high','secret','~(?:-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|\\b(?:AKIA|ASIA)[A-Z0-9]{16}\\b|\\bgh[pousr]_[A-Za-z0-9]{30,}\\b)~'],
         ['K002','medium','secret','~\\b(?:api[_-]?key|secret[_-]?key|access[_-]?token|client[_-]?secret|db[_-]?password|password)\\b[\\x22\\x27]?\\s*(?:=>|=|:)\\s*[\\x22\\x27][^\\x22\\x27\\r\\n$]{8,}[\\x22\\x27]~i'],
     ];
+    // Unquoted dotenv assignments only, to avoid flagging arbitrary text.
+    private const ENV_RULE = '~^[ \\t]*(?:export[ \\t]+)?(?:[A-Z0-9]+_)*(?:PASSWORD|PASSWD|API_KEY|SECRET|SECRET_KEY|ACCESS_TOKEN|TOKEN|CLIENT_SECRET|PRIVATE_KEY)[ \\t]*=[ \\t]*[^\\s#\\x22\\x27$]{8,}[ \\t]*(?:#[^\\r\\n]*)?\\r?$~mi';
     private const PHP_EXT = ['php','php3','php4','php5','php7','php8','phtml','phar','inc'];
     private const TEXT_EXT = ['env','ini','conf','config','json','yaml','yml','js','ts','html','htm','txt','xml','sql','pem','key','log'];
 
@@ -97,9 +100,15 @@ final class Scanner
             if (strlen($data)>$maxBytes) { ++$skipped; continue; }
             $hashes[$relative]=hash('sha256',$data);
             $ext=strtolower(pathinfo($path,PATHINFO_EXTENSION));
-            $php=in_array($ext,self::PHP_EXT,true) || str_contains($data,'<?php') || str_contains($data,'<?=');
+            $php=in_array($ext,self::PHP_EXT,true) || stripos($data,'<?php')!==false || str_contains($data,'<?=');
             if ($php && in_array($ext,['jpg','jpeg','png','gif','webp','ico'],true)) $add('M005','high','disguised',$relative);
-            if (!$php && !in_array($ext,self::TEXT_EXT,true) && !in_array(basename($path),['.env','.htaccess'],true) && !str_starts_with(basename($path),'.env.')) continue;
+            if (!$php && !in_array($ext,self::TEXT_EXT,true) && !in_array(strtolower(basename($path)),['.env','.htaccess'],true) && !str_starts_with(strtolower(basename($path)),'.env.')) continue;
+            $basename=strtolower(basename($path));
+            if ($basename==='.env' || str_starts_with($basename,'.env.')) {
+                $result=preg_match(self::ENV_RULE,$data,$match,PREG_OFFSET_CAPTURE);
+                if ($result===false) ++$errors;
+                elseif ($result===1) $add('K003','medium','secret',$relative,substr_count(substr($data,0,$match[0][1]),"\n")+1);
+            }
             foreach (self::RULES as [$id,$severity,$category,$regex]) {
                 if (!$php && $id[0]!=='K') continue;
                 $result=preg_match($regex,$data,$match,PREG_OFFSET_CAPTURE);

@@ -229,3 +229,234 @@ No syntax errors detected in private/src/Scanner.php
 No syntax errors detected in private/src/Store.php
 No syntax errors detected in public/index.php
 No syntax errors detected in tests/run.php
+
+=== VERSION 1.1.0 LOCAL REGRESSION TESTS ===
+=== PHP 8.1 ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.1.34 — 41/41 checks passed, 0 failed, 0 skipped
+=== PHP 8.2 ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.2.36 — 41/41 checks passed, 0 failed, 0 skipped
+=== PHP 8.3 ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.3.37 — 41/41 checks passed, 0 failed, 0 skipped
+=== PHP 8.4 ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.4.28 — 41/41 checks passed, 0 failed, 0 skipped
+=== PHP 8.5 ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.5.13 — 41/41 checks passed, 0 failed, 0 skipped
+=== Controller simulation ===
+PASS Login renders
+PASS Unauthenticated scan denied
+PASS Invalid CSRF blocked
+PASS Unauthenticated export denied
+PASS Session identifier regenerated
+PASS Authenticated dashboard renders
+PASS Scan report generated
+PASS Authenticated JSON report
+PASS Baseline requires confirmation
+PASS Baseline persisted
+PASS Turkish dashboard renders
+PASS Logout invalidates session
+12/12 controller checks passed (CLI request simulation)

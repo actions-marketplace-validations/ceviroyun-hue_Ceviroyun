@@ -1,5 +1,22 @@
 # Test results / Test sonuçları
 
+## Version 1.1.0 — current local results
+
+PHP-WASM CLI scanner regression checks run on each version below. The existing controller simulation was repeated on PHP 8.1.
+
+| Runtime | Automated checks | Status |
+|---|---:|---|
+| PHP 8.1.34 | 41/41 | Passed |
+| PHP 8.2.36 | 41/41 | Passed |
+| PHP 8.3.37 | 41/41 | Passed |
+| PHP 8.4.28 | 41/41 | Passed |
+| PHP 8.5.13 | 41/41 | Passed |
+| PHP 8.1.34 controller | 12/12 | Passed |
+
+New regressions: direct user-input file access checks, unquoted dotenv credentials limited to .env files, case-insensitive PHP tags in image-like files, and redaction of dummy credential values. Native GitHub CI runs separately; [view current CI](https://github.com/ceviroyun-hue/Ceviroyun/actions). Live cPanel/HTTPS and visual browser tests remain unverified.
+
+## Version 1.0.0 — historical results
+
 Tested 13 December 2026. PHP ran through the PHP-WASM CLI runtime installed temporarily for verification; no runtime dependency is included in the release ZIP. The package itself is standard PHP.
 
 | Runtime | Automated checks | Status |
@@ -17,7 +34,7 @@ The controller simulation ran the actual application with synthetic request vari
 
 Two early assertions failed because a permission finding was counted as a code finding in the clean-source test, and the line-number assertion incorrectly inspected permission findings that do not have source lines. Those assertions were corrected, and the final runs above passed.
 
-**Not verified:** live cPanel deployment, end-to-end HTTPS/browser/cookie behavior, production load, independent security audit, or live GitHub Actions CI. A local PHP-WASM web server could not be reached by curl in this environment. The local Chromium executable was unavailable, so mobile/desktop visual browser validation could not be completed; the stylesheet uses responsive breakpoints and the HTML controller output was verified. Do not deploy to production before a staging review.
+**Not verified:** live cPanel deployment, end-to-end HTTPS/browser/cookie behavior, production load, independent security audit,. A local PHP-WASM web server could not be reached by curl in this environment. The local Chromium executable was unavailable, so mobile/desktop visual browser validation could not be completed; the stylesheet uses responsive breakpoints and the HTML controller output was verified. Do not deploy to production before a staging review.
 
 Reproduce on native PHP:
 
@@ -27,4 +44,4 @@ python3 tests/controller.py
 find private public tests -name '*.php' -print0 | xargs -0 -n1 php -l
 ```
 
-For full console output from these test runs, see `tests/results.txt`. The supplied GitHub Actions workflow is ready to run after publication, but no remote repository has been created or modified.
+For full console output from these test runs, see `tests/results.txt`. The published 1.0.0 release additionally passed all five native GitHub CI matrix jobs (PHP 8.1–8.5), including scanner and simulated controller checks. [Verified workflow](https://github.com/ceviroyun-hue/Ceviroyun/actions/runs/49143297408).

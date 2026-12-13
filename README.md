@@ -1,15 +1,45 @@
-# PHP Security Scanner
+# PHP Security Scanner | PHP Güvenlik Tarayıcısı
+
+[![PHP checks](https://github.com/ceviroyun-hue/Ceviroyun/actions/workflows/tests.yml/badge.svg)](https://github.com/ceviroyun-hue/Ceviroyun/actions/workflows/tests.yml)
+[MIT License](LICENSE)
+
+## Türkçe
+
+**PHP Security Scanner**, cPanel ve paylaşımlı hosting ortamları için geliştirilmiş, açık kaynaklı, kendi sunucunuzda çalışan salt okunur PHP güvenlik tarayıcısıdır. Veritabanı, Composer veya haricî API gerektirmez. Tespit edilen kodu çalıştırmaz, kaynak dosyalarını değiştirmez veya silmez.
+
+### Neleri inceler?
+
+| Özellik | İşlev |
+|---|---|
+| Zararlı kod göstergeleri | Olası web shell, kod gizleme ve görsel dosyalarına gizlenmiş PHP kodu |
+| Statik güvenlik analizi | Olası SQL injection, XSS, güvensiz dosya dahil etme, nesne çözümleme ve doğrudan kullanıcı girdisiyle dosya erişimi |
+| Gizli bilgi kontrolü | Potansiyel gömülü erişim anahtarları ve tırnaklı/tırnaksız .env değerleri |
+| Dosya bütünlüğü | SHA-256 ile güvenilir referansa göre yeni, değişen ve kayıp dosyalar |
+| Yönetim paneli | Türkçe/İngilizce, mobil uyumlu arayüz, önem filtreleri ve JSON rapor |
+| Güvenli çalışma | Yerel dizin sınırı, oturum ve CSRF kontrolleri, giriş sınırı; otomatik silme yok |
+
+### Kurulum ve kullanım
+
+1. GitHub'da **Code → Download ZIP** ile kaynak kodlarını indirin.
+2. [Türkçe cPanel kurulum rehberini](README.tr.md) uygulayın. Özel config, oturum ve raporları sunucunun herkese açık web dizininin dışında tutun.
+3. HTTPS üzerinden paneli açın, tarama başlatın ve her bulguyu elle doğrulayın.
+
+> Bu araç güvenlik açığı veya zararlı yazılımın kesin kanıtı değildir. Sezgisel kontroller yanlış pozitif ve yanlış negatif üretebilir. Yalnızca tarama izniniz olan yerel dosyaları inceleyin. Canlı ortamdan önce test ortamında deneyin.
+
+[🔧 Türkçe kurulum](README.tr.md) · [Otomatik testler](https://github.com/ceviroyun-hue/Ceviroyun/actions) · [Test raporu](TEST-RESULTS.md) · [Güvenlik politikası](SECURITY.md)
+
+## English
 
 A lightweight, self-hosted, read-only PHP security review assistant for cPanel and shared hosting. No database, Composer, external API, telemetry, or execution of scanned source.
 
-**Version:** 1.0.0 (initial release candidate) · **Maintainer:** `ceviroyun` · MIT
+**Version:** 1.1.0 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
 
 [ Türkçe kurulum ve kullanım ](README.tr.md) · [Security policy](SECURITY.md) · [Test results](TEST-RESULTS.md)
 
 ## What it does
 
-- Heuristic signatures for potential web shells, obfuscation, unsafe direct input in SQL, output, includes, deserialization and uploads.
-- Detects possible embedded credentials and PHP code in image-like files; reports rule IDs and line numbers, never the matched source or credential value.
+- Heuristic signatures for potential web shells, obfuscation, unsafe direct input in SQL, output, includes, deserialization, uploads and direct user input to filesystem calls.
+- Detects possible embedded credentials (including unquoted dotenv values) and PHP code in image-like files; reports rule IDs and line numbers, never the matched source or credential value.
 - SHA-256 file integrity comparison with an explicitly trusted baseline: new, modified and missing files.
 - World-writable file detection, bounded local traversal, no symbolic-link following, no automatic remediation.
 - Responsive TR/EN dashboard, severity filters, private JSON reports and CLI scanning.
@@ -61,7 +91,7 @@ The default path assumes the layout shown. A custom layout can set the trusted s
 
 ### Without Terminal
 
-On a trusted computer with PHP CLI, run the provided installer locally against an existing directory, save its generated password, then update the generated config's `scan_root` and `exclude` to the server paths. Alternatively generate your own password/hash locally using a secure method and configure it via `config.example.php`. Upload `config.php` to the private directory with mode 600. Alternatively generate your own password/hash locally using a secure method and configure it via `config.example.php`. Do not use online password-hash generators. If the hosting PHP user cannot read private files due to restrictive hosting settings, ask the host to adjust private access, not web exposure.
+On a trusted computer with PHP CLI, run the provided installer locally against an existing directory, save its generated password, then update the generated config's `scan_root` and `exclude` to the server paths. Alternatively generate your own password/hash locally using a secure method and configure it via `config.example.php`. Upload `config.php` to the private directory with mode 600. Do not use online password-hash generators. If the hosting PHP user cannot read private files due to restrictive hosting settings, ask the host to adjust private access, not web exposure.
 
 ### CLI
 
@@ -87,7 +117,7 @@ php tests/run.php
 find private public tests -name '*.php' -print0 | xargs -0 -n1 php -l
 ```
 
-See [TEST-RESULTS.md](TEST-RESULTS.md) for actual results and limitations. GitHub Actions workflow tests native PHP on push/pull request after publication; it has not run yet.
+See [TEST-RESULTS.md](TEST-RESULTS.md) for actual results and limitations. GitHub Actions runs lint, scanner and controller checks for PHP 8.1–8.5. See the [latest workflow runs](https://github.com/ceviroyun-hue/Ceviroyun/actions).
 
 ## Contributing
 

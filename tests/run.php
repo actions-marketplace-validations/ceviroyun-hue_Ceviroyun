@@ -25,7 +25,11 @@ try {
     file_put_contents($site.'/risky.php','<?php eval(base64_decode($text)); echo $_GET["x"]; $db->query("SELECT ".$_GET["id"]); include $_POST["file"]; unserialize($_GET["x"]);');
     $secret='dummy-test-secret-not-a-real-key';
     file_put_contents($site.'/.env','API_KEY="'.$secret.'"');
-    file_put_contents($site.'/image.jpg','<?php /* fixture */');
+    $rawSecret='fixture-only-credential';
+    file_put_contents($site.'/.env.local',"DB_PASSWORD=".$rawSecret."\nOTHER=ignored\n");
+    file_put_contents($site.'/image.jpg','<?PHP /* fixture */');
+    file_put_contents($site.'/access.php','<?php file_get_contents($_GET["file"]);');
+    file_put_contents($site.'/ordinary.txt',"DB_PASSWORD=".$rawSecret."\n");
     file_put_contents($site.'/large.txt',str_repeat('a',8200));
     mkdir($site.'/vendor'); file_put_contents($site.'/vendor/no.php','<?php echo $_GET["x"];');
     mkdir($site.'/excluded'); file_put_contents($site.'/excluded/no.php','<?php echo $_GET["x"];');
@@ -35,11 +39,13 @@ try {
     $c=['scan_root'=>$site,'max_files'=>100,'max_bytes'=>4096,'seconds'=>10,'exclude'=>[$site.'/excluded']];
     $report=Scanner::run($c);
     $ids=array_column($report['findings'],'id');
-    foreach(['M001','M004','S001','S002','S003','S004','K002','M005'] as $id) check('Rule '.$id,in_array($id,$ids,true));
+    foreach(['M001','M004','S001','S002','S003','S004','K002','K003','M005','S006'] as $id) check('Rule '.$id,in_array($id,$ids,true));
     check('No findings in safe fixture',!in_array('safe.php',array_column(array_filter($report['findings'], static fn($f)=>$f['id']!=='P001'),'file'),true));
     check('Permission rule evaluated according to file mode',in_array('P001',$ids,true) === (bool)(fileperms($site.'/safe.php') & 0002));
     check('No source mutation',hash_file('sha256',$site.'/risky.php')===$before);
-    check('Secret is not in report',!str_contains(json_encode($report),$secret));
+    check('Secret is not in report',!str_contains(json_encode($report),$secret) && !str_contains(json_encode($report),$rawSecret));
+    check('Unquoted dotenv rule is scoped to env files',count(array_filter($report['findings'],static fn($f)=>$f['id']==='K003' && $f['file']==='.env.local' && $f['line']===1))===1 && count(array_filter($report['findings'],static fn($f)=>$f['id']==='K003'))===1);
+    check('Uppercase PHP tag in image',count(array_filter($report['findings'],static fn($f)=>$f['id']==='M005' && $f['file']==='image.jpg'))===1);
     check('Directory exclusions respected',!isset($report['hashes']['vendor/no.php'],$report['hashes']['excluded/no.php']) && !isset($report['hashes']['vendor/no.php']) && !isset($report['hashes']['excluded/no.php']));
     check('Oversized files skipped',!isset($report['hashes']['large.txt']));
     if($link) check('Symlink not followed',!isset($report['hashes']['linked.php'])); else skipped('Symlink not available in runtime');

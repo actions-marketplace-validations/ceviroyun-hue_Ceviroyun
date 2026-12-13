@@ -2,6 +2,15 @@
 
 PHP 8.1+, cPanel ve paylaşımlı hosting için kendi sunucunuzda çalışan salt okunur güvenlik inceleme aracı. Veritabanı, Composer, API veya dış ağ bağlantısı gerekmez.
 
+**Sürüm:** 1.1.0 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+
+## Yeni özellikler
+
+- Tırnaksız .env erişim bilgileri için ek kontrol (K003).
+- Doğrudan kullanıcı girdisiyle yapılan riskli dosya erişimi için ek kontrol (S006).
+- Görsel uzantılı dosyalarda büyük/küçük harften bağımsız PHP açılış etiketi tespiti.
+- Türkçe ve İngilizce bulgu açıklamaları.
+
 ## Kurulum
 
 1. cPanel → MultiPHP Manager bölümünden PHP 8.1 veya üzerini seçin. Güncel güvenlik desteği alan bir PHP sürümü tercih edin. HTTPS kullanın.
@@ -42,4 +51,4 @@ Varsayılan sınırlar: 5.000 ziyaret edilen dosya, dosya başına 2 MiB, web ta
 
 **Önemli:** Sezgisel statik analiz bulgusu bir güvenlik açığının veya zararlı yazılımın kesin kanıtı değildir. Yanlış pozitif ve yanlış negatif oluşabilir. Canlı saldırı yapmaz ve siteye uzaktan erişim denemez. Sunucuda hareket halindeki dosyalar değişebileceğinden tutarlı bir anlık görüntü garanti edilmez. Paylaşımlı ortamda yalnızca size ait veya tarama yetkinizin bulunduğu klasörleri tarayın. Özel klasörün güvenliği hosting hesabınıza bağlıdır; ele geçirilmiş bir işlem özel raporları da değiştirebilir.
 
-Testler: [TEST-RESULTS.md](TEST-RESULTS.md). Lisans: MIT. Proje sahibi: ceviroyun.
+Testler: [TEST-RESULTS.md](TEST-RESULTS.md). Lisans: MIT. Proje sahibi: ceviroyun-hue. [GitHub CI sonuçları](https://github.com/ceviroyun-hue/Ceviroyun/actions).
