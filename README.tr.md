@@ -157,3 +157,10 @@ Varsayılan sınırlar: 5.000 ziyaret edilen dosya, dosya başına 2 MiB, web ta
 **Önemli:** Sezgisel statik analiz bulgusu bir güvenlik açığının veya zararlı yazılımın kesin kanıtı değildir. Yanlış pozitif ve yanlış negatif oluşabilir. Canlı saldırı yapmaz ve siteye uzaktan erişim denemez. Sunucuda hareket halindeki dosyalar değişebileceğinden tutarlı bir anlık görüntü garanti edilmez. Paylaşımlı ortamda yalnızca size ait veya tarama yetkinizin bulunduğu klasörleri tarayın. Özel klasörün güvenliği hosting hesabınıza bağlıdır; ele geçirilmiş bir işlem özel raporları da değiştirebilir.
 
 Testler: [TEST-RESULTS.md](TEST-RESULTS.md). Lisans: MIT. Proje sahibi: ceviroyun-hue. [GitHub CI sonuçları](https://github.com/ceviroyun-hue/Ceviroyun/actions).
+
+## Diğer GitHub projelerine entegrasyon
+
+Kendi PHP deponuzda GitHub Actions veya Composer aracılığıyla tarayıcıyı
+kullanabilirsiniz. cPanel kurulumu değişmez; Composer zorunlu değildir.
+[GitHub Actions ve Composer entegrasyon rehberi](docs/integrations.md).
+Henüz Packagist kaydı veya doğrulanmış haricî proje kullanımı bulunmamaktadır.

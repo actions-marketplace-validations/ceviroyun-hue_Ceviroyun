@@ -71,3 +71,11 @@ find private public tests -name '*.php' -print0 | xargs -0 -n1 php -l
 ```
 
 For full console output from these test runs, see `tests/results.txt`. The published 1.0.0 release additionally passed all five native GitHub CI matrix jobs (PHP 8.1–8.5), including scanner and simulated controller checks. [Verified workflow](https://github.com/ceviroyun-hue/Ceviroyun/actions/runs/49143297408).
+
+## Downstream integration
+
+The independent consumer CLI is exercised by `python3 tests/consumer.py`
+against disposable synthetic files; the CI matrix also attempts Composer
+path-package installation and a local composite Action smoke test.
+Check the linked workflow for actual native results; these additions
+are separate from the historical v1.3.0 test counts above.

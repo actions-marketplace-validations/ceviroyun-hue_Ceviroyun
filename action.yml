@@ -1,0 +1,30 @@
+name: PHP Security Scanner
+description: Read-only PHP security triage on the checked-out source, without executing project files
+inputs:
+  path:
+    description: Directory relative to the GitHub workspace
+    default: '.'
+  fail-on:
+    description: 'Severity threshold: none, high, or medium'
+    default: 'none'
+runs:
+  using: composite
+  steps:
+    - name: Scan checked-out files
+      shell: bash
+      env:
+        PSS_PATH: ${{ inputs.path }}
+        PSS_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -euo pipefail
+        workspace=$(realpath -e -- "$GITHUB_WORKSPACE")
+        if [[ "$PSS_PATH" = /* ]]; then
+          echo 'Specify a workspace-relative directory.' >&2
+          exit 2
+        fi
+        target=$(realpath -e -- "$workspace/$PSS_PATH")
+        if [[ "$target" != "$workspace" && "$target" != "$workspace/"* ]]; then
+          echo 'Scan directory must be inside the workspace.' >&2
+          exit 2
+        fi
+        php "$GITHUB_ACTION_PATH/bin/pss-scan" "$target" "--fail-on=$PSS_FAIL_ON"
