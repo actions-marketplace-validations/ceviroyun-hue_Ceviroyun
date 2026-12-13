@@ -1,0 +1,7 @@
+DirectoryIndex index.php
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
