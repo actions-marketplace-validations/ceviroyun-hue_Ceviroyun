@@ -1,0 +1,8 @@
+/private/config.php
+/private/data/
+.env
+.env.*
+*.log
+*.zip
+*.bak
+*.swp
