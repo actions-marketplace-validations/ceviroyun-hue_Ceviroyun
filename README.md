@@ -75,7 +75,7 @@ Görsel gerçek yerel test çıktısındaki sonuçlardan oluşturulmuş bir şem
 
 A lightweight, self-hosted, read-only PHP security review assistant for cPanel and shared hosting. Core scans require no database, Composer, external API, telemetry, or execution of scanned source. The optional CLI advisory refresh uses OSV and CISA KEV over verified HTTPS.
 
-**Version:** 1.3.0 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+**Version:** 1.4.0-beta.1 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
 
 [ Türkçe kurulum ve kullanım ](README.tr.md) · [Security policy](SECURITY.md) · [Test results](TEST-RESULTS.md)
 

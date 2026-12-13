@@ -1,5 +1,8 @@
-name: PHP Security Scanner
+name: Ceviroyun PHP Security Scanner
 description: Read-only PHP security triage on the checked-out source, without executing project files
+branding:
+  icon: shield
+  color: blue
 inputs:
   path:
     description: Directory relative to the GitHub workspace

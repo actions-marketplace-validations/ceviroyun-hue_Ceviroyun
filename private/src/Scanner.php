@@ -5,7 +5,7 @@ namespace PSS;
 
 final class Scanner
 {
-    public const VERSION = '1.3.0';
+    public const VERSION = '1.4.0-beta.1';
     // Heuristics, not proof of exploitability. Do not include matched source in findings.
     private const RULES = [
         ['M001','high','shell','~\\b(?:eval|assert)\\s*\\(\\s*(?:base64_decode|gzinflate|gzuncompress|str_rot13)\\s*\\(~i'],

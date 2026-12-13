@@ -4,7 +4,7 @@
 
 PHP 8.1+, cPanel ve paylaşımlı hosting için kendi sunucunuzda çalışan salt okunur güvenlik inceleme aracı. Temel yerel tarama veritabanı, Composer, API veya dış ağ bağlantısı gerektirmez.
 
-**Sürüm:** 1.3.0 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+**Sürüm:** 1.4.0-beta.1 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
 
 ## Zamanlanmış tarama ve geçmiş
 

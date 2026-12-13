@@ -52,12 +52,13 @@ PHP project, add its Git repository and install the development dependency:
 
 ```sh
 composer config repositories.pss vcs https://github.com/ceviroyun-hue/Ceviroyun
-composer require --dev "ceviroyun-hue/php-security-scanner:dev-main"
+composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.1"
 php vendor/bin/pss-scan . --fail-on=high
 ```
 
-Review the source and lock the resolved commit; use a reviewed release/tag
-when a Composer-enabled version is published. Use Composer only for trusted
+Review the beta release source and lock the resolved commit; pin a reviewed
+full commit SHA for GitHub Actions. This is an integration preview, not a
+production security audit. Use Composer only for trusted
 projects, and disable unnecessary plugins and scripts. The scanner itself has
 no Composer runtime dependency.
 
