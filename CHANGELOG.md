@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0-beta.1 — Integration preview
+
+- Added a standalone read-only CLI for downstream projects with summary-only output by default and optional private JSON output.
+- Added a reusable composite GitHub Action with workspace containment and severity thresholds.
+- Added Composer package metadata and cross-version integration tests.
+- Added bilingual integration instructions. Packagist registration and external adoption are not yet confirmed.
+
 ## 1.3.0
 
 - Added text-only PHP/Apache configuration indicators C001–C006.

@@ -72,7 +72,18 @@ find private public tests -name '*.php' -print0 | xargs -0 -n1 php -l
 
 For full console output from these test runs, see `tests/results.txt`. The published 1.0.0 release additionally passed all five native GitHub CI matrix jobs (PHP 8.1–8.5), including scanner and simulated controller checks. [Verified workflow](https://github.com/ceviroyun-hue/Ceviroyun/actions/runs/49143297408).
 
-## Downstream integration
+## Downstream integration — beta preparation
+
+Native GitHub Actions passed the existing regression suites, 14 additional
+consumer CLI assertions, strict Composer validation, local Composer dependency
+installation and the composite Action smoke test on PHP 8.1, 8.2, 8.3, 8.4
+and 8.5 in the [integration PR](https://github.com/ceviroyun-hue/Ceviroyun/actions/runs/49148162860)
+and [main merge](https://github.com/ceviroyun-hue/Ceviroyun/actions/runs/49148234117).
+The local PHP-WASM wrapper returned success even for explicit nonzero PHP exit
+codes; the native CI result is authoritative for those CLI exit-code assertions.
+No Packagist install, unrelated downstream repository, or live cPanel was tested.
+
+
 
 The independent consumer CLI is exercised by `python3 tests/consumer.py`
 against disposable synthetic files; the CI matrix also attempts Composer
