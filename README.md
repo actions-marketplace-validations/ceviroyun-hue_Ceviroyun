@@ -177,3 +177,11 @@ See [TEST-RESULTS.md](TEST-RESULTS.md) for actual results and limitations. GitHu
 Open an issue with a synthetic fixture, expected rule ID and a description of the false positive or missing detection. Never share credentials, private customer data or live web shells. Pull requests are welcome; run the local test suite first. License: MIT.
 
 Authentication design guidance: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) and [CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html). This is not an OWASP certification or audit.
+
+## Integrate with your own repository / Başka depolara entegre edin
+
+Run the independent, read-only CLI with `php bin/pss-scan /path/to/project`.
+Other repositories can use the reusable GitHub Action or install the package
+via Composer directly from GitHub. No web panel or database is required.
+[GitHub Actions & Composer setup / Türkçe entegrasyon rehberi](docs/integrations.md).
+Packagist registration and independent downstream adoption are not yet verified.

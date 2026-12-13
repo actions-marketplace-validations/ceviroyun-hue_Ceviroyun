@@ -21,3 +21,25 @@ jobs:
       - run: php tests/advisories.php
       - run: php tests/operational.php
       - run: python3 tests/controller.py
+      - run: python3 tests/consumer.py
+      - run: composer validate --strict --no-check-publish
+      - name: Test package as a local Composer dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          consumer=$(mktemp -d)
+          trap 'rm -rf -- "$consumer"' EXIT
+          cd "$consumer"
+          printf '{"name":"test/consumer","repositories":[{"type":"path","url":"%s","options":{"symlink":false,"versions":{"ceviroyun-hue/php-security-scanner":"1.3.0"}}}],"require-dev":{"ceviroyun-hue/php-security-scanner":"1.3.0"},"config":{"allow-plugins":false}}\n' "$GITHUB_WORKSPACE" > composer.json
+          composer install --no-interaction --no-plugins --no-scripts
+          mkdir sample
+          printf '<?php echo "hello";\n' > sample/index.php
+          php vendor/bin/pss-scan sample --fail-on=high
+      - name: Prepare action smoke fixture
+        run: |
+          mkdir .pss-action-smoke
+          printf '<?php echo "hello";\n' > .pss-action-smoke/index.php
+      - uses: ./
+        with:
+          path: .pss-action-smoke
+          fail-on: high

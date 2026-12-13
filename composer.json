@@ -1,0 +1,21 @@
+{
+  "name": "ceviroyun-hue/php-security-scanner",
+  "description": "Read-only PHP security review and malware-indicator scanner for shared hosting and CI",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://github.com/ceviroyun-hue/Ceviroyun",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "PSS\\": "private/src/"
+    }
+  },
+  "bin": ["bin/pss-scan"],
+  "support": {
+    "issues": "https://github.com/ceviroyun-hue/Ceviroyun/issues",
+    "source": "https://github.com/ceviroyun-hue/Ceviroyun"
+  },
+  "keywords": ["php", "security", "malware-detection", "static-analysis", "cpanel", "ci"]
+}
