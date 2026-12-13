@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- Added M009–M012 log-like file PHP markers, image header checks, unexpected file types and suspicious double extensions.
+- Added M006–M008 web shell name, marker and combined-signal heuristics; synthetic regression tests.
+- Added opt-in Composer lock advisory refresh via OSV, with optional CISA KEV matching.
+- Added TR/EN advisory panel, private cache, freshness and lockfile-change checks, JSON export.
+- Added synthetic advisory and controller regression tests. No active exploit execution.
+
 ## 1.1.0
 
 - Added direct user-input filesystem rule (S006) and unquoted dotenv secret rule (K003).

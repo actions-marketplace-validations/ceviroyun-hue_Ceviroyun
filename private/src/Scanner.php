@@ -5,7 +5,7 @@ namespace PSS;
 
 final class Scanner
 {
-    public const VERSION = '1.1.0';
+    public const VERSION = '1.2.0';
     // Heuristics, not proof of exploitability. Do not include matched source in findings.
     private const RULES = [
         ['M001','high','shell','~\\b(?:eval|assert)\\s*\\(\\s*(?:base64_decode|gzinflate|gzuncompress|str_rot13)\\s*\\(~i'],
@@ -25,6 +25,19 @@ final class Scanner
     private const ENV_RULE = '~^[ \\t]*(?:export[ \\t]+)?(?:[A-Z0-9]+_)*(?:PASSWORD|PASSWD|API_KEY|SECRET|SECRET_KEY|ACCESS_TOKEN|TOKEN|CLIENT_SECRET|PRIVATE_KEY)[ \\t]*=[ \\t]*[^\\s#\\x22\\x27$]{8,}[ \\t]*(?:#[^\\r\\n]*)?\\r?$~mi';
     private const PHP_EXT = ['php','php3','php4','php5','php7','php8','phtml','phar','inc'];
     private const TEXT_EXT = ['env','ini','conf','config','json','yaml','yml','js','ts','html','htm','txt','xml','sql','pem','key','log'];
+
+    // Header checks are lightweight indicators only; never decode or execute an image.
+    private static function imageHeader(string $ext,string $data): bool
+    {
+        return match($ext) {
+            'jpg','jpeg'=>str_starts_with($data,"\xFF\xD8\xFF"),
+            'png'=>str_starts_with($data,"\x89PNG\r\n\x1A\n"),
+            'gif'=>str_starts_with($data,'GIF87a') || str_starts_with($data,'GIF89a'),
+            'webp'=>strlen($data)>=12 && substr($data,0,4)==='RIFF' && substr($data,8,4)==='WEBP',
+            'ico'=>str_starts_with($data,"\x00\x00\x01\x00"),
+            default=>true,
+        };
+    }
 
     public static function inside(string $path, string $root): bool
     {
@@ -100,10 +113,30 @@ final class Scanner
             if (strlen($data)>$maxBytes) { ++$skipped; continue; }
             $hashes[$relative]=hash('sha256',$data);
             $ext=strtolower(pathinfo($path,PATHINFO_EXTENSION));
-            $php=in_array($ext,self::PHP_EXT,true) || stripos($data,'<?php')!==false || str_contains($data,'<?=');
-            if ($php && in_array($ext,['jpg','jpeg','png','gif','webp','ico'],true)) $add('M005','high','disguised',$relative);
-            if (!$php && !in_array($ext,self::TEXT_EXT,true) && !in_array(strtolower(basename($path)),['.env','.htaccess'],true) && !str_starts_with(strtolower(basename($path)),'.env.')) continue;
+            $tag=preg_match('~<\?php(?=\s|$)|<\?=~i',$data,$tagMatch,PREG_OFFSET_CAPTURE)===1;
+            $php=in_array($ext,self::PHP_EXT,true) || $tag;
             $basename=strtolower(basename($path));
+            $image=in_array($ext,['jpg','jpeg','png','gif','webp','ico'],true);
+            $log=$ext==='log' || preg_match('~(?:^|[._-])log(?:[._-]|$)|^(?:error_log|access_log)(?:[._-]|$)~i',$basename)===1;
+            if ($tag && $log) $add('M009','medium','log_php',$relative,substr_count(substr($data,0,$tagMatch[0][1]),"\n")+1);
+            if ($image && !self::imageHeader($ext,$data)) $add('M010','medium','image_header',$relative);
+            if ($tag && !$image && !$log && !in_array($ext,self::PHP_EXT,true)) $add('M011','medium','unexpected_php',$relative,substr_count(substr($data,0,$tagMatch[0][1]),"\n")+1);
+            if (($image || $log) && preg_match('~\.(?:php[0-9]*|phtml|phar)\.~i',$basename)) $add('M012','medium','double_extension',$relative);
+            // Names are weak indicators, not malware family attribution.
+            if ($php && preg_match('~(?:^|[._-])(?:c99(?:shell)?|webr00t(?:shell)?|bypass[-_]?shell)(?:[._-]|$)~i',basename($path))) {
+                $add('M006','medium','shell_name',$relative);
+            }
+            if ($php && preg_match('~\b(?:c99shell|webr00t(?:shell)?|bypass[-_ ]shell)\b~i',$data,$marker,PREG_OFFSET_CAPTURE)) {
+                $add('M007','medium','shell_marker',$relative,substr_count(substr($data,0,$marker[0][1]),"\n")+1);
+            }
+            // Co-occurring concealment and execution indicators warrant manual review.
+            if ($php && preg_match('~\b(?:base64_decode|gzinflate|gzuncompress|str_rot13)\s*\(~i',$data)
+                && preg_match('~\b(?:eval|assert|system|exec|shell_exec|passthru|proc_open|popen)\s*\(~i',$data)
+                && preg_match('~\$_(?:GET|POST|REQUEST|COOKIE|FILES)\b~i',$data)) {
+                $add('M008','high','shell_combined',$relative);
+            }
+            if ($tag && $image) $add('M005','high','disguised',$relative);
+            if (!$php && !$log && !in_array($ext,self::TEXT_EXT,true) && !in_array(strtolower(basename($path)),['.env','.htaccess'],true) && !str_starts_with(strtolower(basename($path)),'.env.')) continue;
             if ($basename==='.env' || str_starts_with($basename,'.env.')) {
                 $result=preg_match(self::ENV_RULE,$data,$match,PREG_OFFSET_CAPTURE);
                 if ($result===false) ++$errors;

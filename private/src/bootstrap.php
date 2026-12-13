@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/Scanner.php';
 require_once __DIR__.'/Store.php';
 require_once __DIR__.'/Auth.php';
+require_once __DIR__.'/Advisories.php';
 
 function pss_config(string $private, ?string $webroot=null): array {
     $private=realpath($private);

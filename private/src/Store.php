@@ -11,7 +11,7 @@ final class Store
     }
     private function path(string $name): string
     {
-        if (!in_array($name,['report','baseline','attempts','lock'],true)) throw new \InvalidArgumentException('Invalid storage key.');
+        if (!in_array($name,['report','baseline','attempts','lock','advisories'],true)) throw new \InvalidArgumentException('Invalid storage key.');
         return $this->dir.'/'.$name.'.json';
     }
     public function read(string $name): ?array
@@ -38,7 +38,7 @@ final class Store
     public function locked(string $key,callable $fn): mixed
     {
         // Separate locks prevent simultaneous scans and lost login counter updates.
-        if (!in_array($key,['scan','auth'],true)) throw new \InvalidArgumentException('Invalid lock.');
+        if (!in_array($key,['scan','auth','advisory'],true)) throw new \InvalidArgumentException('Invalid lock.');
         $path=$this->dir.'/'.$key.'.lock';
         if (is_link($path)) throw new \RuntimeException('Invalid lock.');
         $handle=fopen($path,'c');

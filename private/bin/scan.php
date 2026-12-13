@@ -16,6 +16,7 @@ try {
             $store->write('baseline',['scope'=>$report['scope'],'hashes'=>$report['hashes'],'date'=>$report['date']]);
         } else $report=\PSS\Scanner::run($config,$store->read('baseline'));
         unset($report['hashes']);
+        $report['advisories']=\PSS\Advisories::cached($config['scan_root'],$store->read('advisories'));
         $store->write('report',$report);
         echo json_encode($report,JSON_PRETTY_PRINT|JSON_INVALID_UTF8_SUBSTITUTE|JSON_THROW_ON_ERROR)."\n";
     });

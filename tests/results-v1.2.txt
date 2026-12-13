@@ -1,0 +1,397 @@
+=== PHP 8.1 WASM CLI ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS C99 filename and marker
+PASS Webr00t filename and marker
+PASS Bypass shell filename and marker
+PASS Ordinary webroot not treated as shell
+PASS Documentation-only file not treated as PHP shell
+PASS Combined indicators require review
+PASS Encoding alone not combined indicators
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS PHP tag in log without extension
+PASS Extensionless logs included in text indicator scan
+PASS Normal log does not match PHP-tag rule
+PASS Invalid image header flagged
+PASS Clean image header no finding
+PASS PHP marker in image with matching header
+PASS Double PHP image extension flagged
+PASS Unexpected extension PHP tag flagged
+PASS XML declaration is not PHP
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.1.34 — 57/57 checks passed, 0 failed, 0 skipped
+PASS Missing composer.lock is explicit
+PASS Root lock packages and dev packages
+PASS Missing advisory cache is explicit
+PASS Pagination, withdrawn advisories and duplicate handling
+PASS Known exploited alias match
+PASS Not listed is distinct
+PASS No CVE alias means unknown
+PASS Unavailable KEV means unknown
+PASS Malformed OSV response is rejected
+PASS Repeated pagination is rejected
+PASS Malformed KEV rejected
+PASS Current cache status
+PASS Stale after 24h
+PASS Private cache storage
+PASS Changed lock invalidates old matches
+PASS Symlink lock rejected
+16 advisory checks passed (synthetic fixtures; no network)
+=== PHP 8.2 WASM CLI ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS C99 filename and marker
+PASS Webr00t filename and marker
+PASS Bypass shell filename and marker
+PASS Ordinary webroot not treated as shell
+PASS Documentation-only file not treated as PHP shell
+PASS Combined indicators require review
+PASS Encoding alone not combined indicators
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS PHP tag in log without extension
+PASS Extensionless logs included in text indicator scan
+PASS Normal log does not match PHP-tag rule
+PASS Invalid image header flagged
+PASS Clean image header no finding
+PASS PHP marker in image with matching header
+PASS Double PHP image extension flagged
+PASS Unexpected extension PHP tag flagged
+PASS XML declaration is not PHP
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.2.36 — 57/57 checks passed, 0 failed, 0 skipped
+PASS Missing composer.lock is explicit
+PASS Root lock packages and dev packages
+PASS Missing advisory cache is explicit
+PASS Pagination, withdrawn advisories and duplicate handling
+PASS Known exploited alias match
+PASS Not listed is distinct
+PASS No CVE alias means unknown
+PASS Unavailable KEV means unknown
+PASS Malformed OSV response is rejected
+PASS Repeated pagination is rejected
+PASS Malformed KEV rejected
+PASS Current cache status
+PASS Stale after 24h
+PASS Private cache storage
+PASS Changed lock invalidates old matches
+PASS Symlink lock rejected
+16 advisory checks passed (synthetic fixtures; no network)
+=== PHP 8.3 WASM CLI ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS C99 filename and marker
+PASS Webr00t filename and marker
+PASS Bypass shell filename and marker
+PASS Ordinary webroot not treated as shell
+PASS Documentation-only file not treated as PHP shell
+PASS Combined indicators require review
+PASS Encoding alone not combined indicators
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS PHP tag in log without extension
+PASS Extensionless logs included in text indicator scan
+PASS Normal log does not match PHP-tag rule
+PASS Invalid image header flagged
+PASS Clean image header no finding
+PASS PHP marker in image with matching header
+PASS Double PHP image extension flagged
+PASS Unexpected extension PHP tag flagged
+PASS XML declaration is not PHP
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.3.37 — 57/57 checks passed, 0 failed, 0 skipped
+PASS Missing composer.lock is explicit
+PASS Root lock packages and dev packages
+PASS Missing advisory cache is explicit
+PASS Pagination, withdrawn advisories and duplicate handling
+PASS Known exploited alias match
+PASS Not listed is distinct
+PASS No CVE alias means unknown
+PASS Unavailable KEV means unknown
+PASS Malformed OSV response is rejected
+PASS Repeated pagination is rejected
+PASS Malformed KEV rejected
+PASS Current cache status
+PASS Stale after 24h
+PASS Private cache storage
+PASS Changed lock invalidates old matches
+PASS Symlink lock rejected
+16 advisory checks passed (synthetic fixtures; no network)
+=== PHP 8.4 WASM CLI ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS C99 filename and marker
+PASS Webr00t filename and marker
+PASS Bypass shell filename and marker
+PASS Ordinary webroot not treated as shell
+PASS Documentation-only file not treated as PHP shell
+PASS Combined indicators require review
+PASS Encoding alone not combined indicators
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS PHP tag in log without extension
+PASS Extensionless logs included in text indicator scan
+PASS Normal log does not match PHP-tag rule
+PASS Invalid image header flagged
+PASS Clean image header no finding
+PASS PHP marker in image with matching header
+PASS Double PHP image extension flagged
+PASS Unexpected extension PHP tag flagged
+PASS XML declaration is not PHP
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.4.28 — 57/57 checks passed, 0 failed, 0 skipped
+PASS Missing composer.lock is explicit
+PASS Root lock packages and dev packages
+PASS Missing advisory cache is explicit
+PASS Pagination, withdrawn advisories and duplicate handling
+PASS Known exploited alias match
+PASS Not listed is distinct
+PASS No CVE alias means unknown
+PASS Unavailable KEV means unknown
+PASS Malformed OSV response is rejected
+PASS Repeated pagination is rejected
+PASS Malformed KEV rejected
+PASS Current cache status
+PASS Stale after 24h
+PASS Private cache storage
+PASS Changed lock invalidates old matches
+PASS Symlink lock rejected
+16 advisory checks passed (synthetic fixtures; no network)
+=== PHP 8.5 WASM CLI ===
+PASS Rule M001
+PASS Rule M004
+PASS Rule S001
+PASS Rule S002
+PASS Rule S003
+PASS Rule S004
+PASS Rule K002
+PASS Rule K003
+PASS Rule M005
+PASS Rule S006
+PASS C99 filename and marker
+PASS Webr00t filename and marker
+PASS Bypass shell filename and marker
+PASS Ordinary webroot not treated as shell
+PASS Documentation-only file not treated as PHP shell
+PASS Combined indicators require review
+PASS Encoding alone not combined indicators
+PASS No findings in safe fixture
+PASS Permission rule evaluated according to file mode
+PASS No source mutation
+PASS Secret is not in report
+PASS Unquoted dotenv rule is scoped to env files
+PASS PHP tag in log without extension
+PASS Extensionless logs included in text indicator scan
+PASS Normal log does not match PHP-tag rule
+PASS Invalid image header flagged
+PASS Clean image header no finding
+PASS PHP marker in image with matching header
+PASS Double PHP image extension flagged
+PASS Unexpected extension PHP tag flagged
+PASS XML declaration is not PHP
+PASS Uppercase PHP tag in image
+PASS Directory exclusions respected
+PASS Oversized files skipped
+PASS Symlink not followed
+PASS Scan traversal completes
+PASS Line number exists
+PASS Integrity: modified
+PASS Integrity: new
+PASS Integrity: removed
+PASS File limit marks partial
+PASS Partial scan does not infer deletion
+PASS Changed scope rejects baseline
+PASS Path boundary handles siblings
+PASS Atomic store round-trip
+PASS Store key traversal blocked
+PASS Correct credentials
+PASS Wrong username
+PASS Login rate limit
+PASS Login rate limit expires
+PASS CSRF accepts correct token
+PASS CSRF rejects wrong token
+PASS CSRF rejects empty token
+PASS Session active
+PASS Session idle timeout
+PASS Session absolute timeout
+PASS TR/EN translation key parity
+PHP 8.5.13 — 57/57 checks passed, 0 failed, 0 skipped
+PASS Missing composer.lock is explicit
+PASS Root lock packages and dev packages
+PASS Missing advisory cache is explicit
+PASS Pagination, withdrawn advisories and duplicate handling
+PASS Known exploited alias match
+PASS Not listed is distinct
+PASS No CVE alias means unknown
+PASS Unavailable KEV means unknown
+PASS Malformed OSV response is rejected
+PASS Repeated pagination is rejected
+PASS Malformed KEV rejected
+PASS Current cache status
+PASS Stale after 24h
+PASS Private cache storage
+PASS Changed lock invalidates old matches
+PASS Symlink lock rejected
+16 advisory checks passed (synthetic fixtures; no network)
+=== PHP 8.1 controller simulation ===
+PASS Login renders
+PASS Unauthenticated scan denied
+PASS Invalid CSRF blocked
+PASS Unauthenticated export denied
+PASS Session identifier regenerated
+PASS Authenticated dashboard renders
+PASS Advisory cache shown and HTML escaped
+PASS Scan report generated
+PASS Authenticated JSON report
+PASS Advisory data in authenticated export
+PASS Changed lockfile hides obsolete advisories
+PASS Baseline requires confirmation
+PASS Baseline persisted
+PASS Turkish dashboard renders
+PASS Logout invalidates session
+15/15 controller checks passed (CLI request simulation)

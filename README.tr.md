@@ -1,8 +1,43 @@
 # PHP Security Scanner – Türkçe rehber
 
-PHP 8.1+, cPanel ve paylaşımlı hosting için kendi sunucunuzda çalışan salt okunur güvenlik inceleme aracı. Veritabanı, Composer, API veya dış ağ bağlantısı gerekmez.
+PHP 8.1+, cPanel ve paylaşımlı hosting için kendi sunucunuzda çalışan salt okunur güvenlik inceleme aracı. Temel yerel tarama veritabanı, Composer, API veya dış ağ bağlantısı gerektirmez.
 
-**Sürüm:** 1.1.0 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+**Sürüm:** 1.2.0 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+
+## Güncel paket açığı kontrolü (CVE)
+
+1. Hostingde PHP CLI ve cURL uzantısı olduğundan emin olun.
+2. Tarama kökünde (örneğin public_html) bir `composer.lock` dosyası varsa aşağıdaki komutu özel dizinde çalıştırın:
+
+```sh
+cd /home/CPANEL_KULLANICI/php-security-scanner-private
+php bin/advisories.php refresh --allow-network
+```
+
+3. Panele yeniden girip **Bilinen paket açıkları (OSV / CVE)** bölümünü açın. Paket/sürüm, duyuru kimliği, varsa CVE ve CISA KEV durumunu görebilirsiniz. JSON raporunda da yer alır.
+4. Yeni duyurular için komutu günlük olarak yeniden çalıştırın. CLI sınırları: en fazla 300 farklı paket, her paket için en fazla 10 sayfa, 2.000 duyuru eşleşmesi; sınır aşımında mevcut önbellek korunur.
+5. **Bilinen sömürü** ifadesi ilgili CVE'nin CISA KEV listesinde olduğunu gösterir. Açığın sizin sitenizde gerçekten sömürüldüğünü veya istismar edilebilir olduğunu kanıtlamaz. İlgili üreticinin güvenlik güncellemesini inceleyin. Listede olmayan CVE de önemli olabilir.
+
+**Gizlilik ve kapsam:** Bu komut isteğe bağlıdır ve OSV'ye yalnızca kök Composer kilit dosyasındaki paket adı ve sürüm bilgilerini gönderir; özel paket adları da gönderilebilir. Bu bilgileri paylaşmak istemiyorsanız çalıştırmayın. CISA'dan genel KEV kataloğu indirilir. PHP kaynakları, site URL'si, erişim bilgileri veya dosya yolları API'ye gönderilmez. Web taraması ağ bağlantısı kurmaz. Yalnızca kök Composer kilit dosyasını kontrol eder (geliştirme paketleri dahil); kilitli sürümler gerçekten kurulu sürümden farklı olabilir. PHP yorumlayıcısı, işletim sistemi, el ile yüklenen eklentiler ve WordPress çekirdeği bu bölümün kapsamında değildir. Exploit/Metasploit modülü çalıştırmaz. Canlı API bağlantısı bu geliştirme ortamında doğrulanmamıştır.
+
+Kaynaklar: [OSV API](https://google.github.io/osv.dev/post-v1-query/) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
+## PHP web shell kontrolü
+
+| Kural | Önem | Anlamı |
+|---|---|---|
+| M006 | Orta | c99, Webr00t veya bypass-shell ile ilişkili şüpheli dosya adı |
+| M007 | Orta | PHP içeriklerinde olası shell ismi göstergesi |
+| M008 | Yüksek | Bir dosyada kod gizleme, çalıştırma ve istek girdisi göstergelerinin birlikte bulunması |
+| M005 | Yüksek | Görsel uzantısında PHP kodu |
+| M009 | Orta | Log benzeri dosyada PHP etiketi |
+| M010 | Orta | Görsel dosya başlığı uzantıyla uyumlu değil |
+| M011 | Orta | Beklenmeyen dosya türünde PHP etiketi |
+| M012 | Orta | Şüpheli çift uzantı |
+
+Log ve görsel kontrolleri yalnızca tanımlı tarama kökü altında, okunabilen ve boyut sınırını aşmayan dosyaları kapsar. Görselin dosya başlığı doğru olsa bile içerik ayrı olarak incelenir. Başlık kontrolü bir resim doğrulayıcı değildir; normal loglarda kod örnekleri ve hatalar yer alabilir. Site kökü dışındaki cPanel günlükleri otomatik olarak kapsanmaz.
+
+Bunlar sezgisel göstergelerdir; belirli bir zararlı yazılım ailesinin kesin tespiti değildir. Normal dosyalar ve yorum satırları da eşleşebilir. Şüpheli dosyayı çalıştırmayın, güvenli bir kopyayla karşılaştırın ve hosting günlüklerini inceleyin. Tarayıcı hiçbir web shell örneği indirmez, çalıştırmaz veya otomatik silmez. [MITRE ATT&CK web shell savunma bağlamı](https://attack.mitre.org/techniques/T1505/003/).
 
 ## Yeni özellikler
 
@@ -57,16 +92,18 @@ Bu görseller birer açıklayıcı şemadır, gerçek panel ekran görüntüsü 
 
 ## Örnek bulgular nasıl okunur
 
-13 Aralık 2026 tarihinde, gerçek siteler yerine geçici ve çalıştırılmayan sentetik test dosyaları üzerinde PHP 8.1 CLI ile uygulamanın panel akışı çalıştırıldı. Çıktıda 5 ziyaret edilen/özeti alınan dosya, 4 bulgu (2 yüksek, 2 orta), 1 atlanan girdi ve 0 okuma hatası görüldü.
+![Gerçek yerel test raporundan oluşturulan görsel: 6 dosya, 5 bulgu](docs/images/tespit-raporu.png)
+
+13 Aralık 2026 tarihinde, gerçek bir web sitesi yerine geçici ve çalıştırılmayan sentetik dosyalar ile PHP 8.1 CLI kullanılarak v1.2.0 taraması yapıldı. 6 ziyaret edilen/özeti alınan dosya, 5 bulgu (1 yüksek, 4 orta), 0 okuma hatası görüldü.
 
 | Önem | Kural | Örnek dosya | Nasıl yorumlanır? |
 |---|---|---|---|
-| Yüksek | M005 | demo-image.jpg | Görsel uzantılı dosyada PHP etiketi var; içeriğini güvenilir bir kopyayla karşılaştırın. |
-| Yüksek | S001 | demo-settings.php:2 | SQL oluşturma biçimi incelenmeli; parametreli sorgu kullanımı kontrol edilmeli. |
-| Orta | K003 | .env.example:1 | Olası erişim bilgisi; gerçek bir sır olup olmadığını doğrulayın. |
-| Orta | S002 | demo-search.php:2 | Kullanıcı girdisinin çıktıdaki kaçış/bağlam kontrolünü inceleyin. |
+| Yüksek | M005 | sample.png | Görselde PHP etiketi; dosyayı güvenli bir kopyayla karşılaştırın. |
+| Orta | M006 / M007 | c99.php | Şüpheli dosya adı ve içerik göstergesi; gerçek zararlı yazılım kanıtı değildir. |
+| Orta | M009 | error_log:2 | Log dosyasında PHP etiketi; içeriği ve günlük kaynağını inceleyin. |
+| Orta | M010 | photo.jpg | Görsel dosya başlığıyla uzantısı uyuşmuyor; orijinali kontrol edin. |
 
-Bu sonuçlar örnektir, gerçek müşteri sitesi veya gerçek saldırı bulgusu değildir. Kural eşleşmesi kesin açık kanıtı değildir. Örnek test dosyalarını canlı hostinginize yüklemeyin.
+Görsel, gerçek yerel rapor verisinin şematik sunumudur, panel ekran görüntüsü değildir. Bu sonuçlar gerçek müşteri sitesi veya gerçek saldırı bulgusu değildir. Örnek testi yeniden üretmek için proje dizininde `php tests/demo-report.php` çalıştırın. Test dosyalarını canlı hostinginize yüklemeyin.
 
 ## Sık karşılaşılan sorunlar
 

@@ -33,6 +33,7 @@ try {
 } catch (Throwable $e) { http_response_code(503); exit('Installation unavailable. See README for private directory configuration.'); }
 
 use PSS\Auth;
+use PSS\Advisories;
 use PSS\Scanner;
 function e(mixed $value):string { return htmlspecialchars((string)$value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8'); }
 function strarg(array $source,string $key):string { return is_string($source[$key]??null)?$source[$key]:''; }
@@ -75,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
                 $report=$store->read('report');
                 if (!$report) { http_response_code(404); exit; }
                 unset($report['hashes']);
+                $report['advisories']=Advisories::cached($config['scan_root'],$store->read('advisories'));
                 header('Content-Type: application/json; charset=utf-8');
                 header('Content-Disposition: attachment; filename="pss-report.json"');
                 echo json_encode($report,JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE|JSON_PRETTY_PRINT); exit;
@@ -97,9 +99,9 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     } catch (Throwable $e) { http_response_code(503); $error='error'; }
 } elseif ($_SERVER['REQUEST_METHOD']!=='GET') { http_response_code(405); exit; }
 $notice=$_SESSION['notice']??''; unset($_SESSION['notice']);
-$report=null; $baseline=null;
+$report=null; $baseline=null; $advisory=['status'=>'missing','findings'=>[]];
 if ($auth) {
-    try { $report=$store->read('report'); $baseline=$store->read('baseline'); }
+    try { $report=$store->read('report'); $baseline=$store->read('baseline'); $advisory=Advisories::cached($config['scan_root'],$store->read('advisories')); }
     catch (Throwable $e) { $error='error'; }
 }
 $csrf=$_SESSION['csrf'];
@@ -124,6 +126,15 @@ function token():void { global $csrf; echo '<input type="hidden" name="csrf" val
 <section class="summary"><div class="metric"><span><?=t('scanned')?></span><strong><?=e($report['scanned'])?></strong><small><?=t('hashed')?>: <?=e($report['hashed'])?></small></div><div class="metric"><span><?=t('findings')?></span><strong><?=e($report['total'])?></strong><small><?=t('total')?></small></div><div class="metric"><span><?=t('high')?></span><strong class="risk-high"><?=e($counts['high'])?></strong><small><?=t('medium')?>: <?=e($counts['medium'])?></small></div><div class="metric"><span><?=t('skipped')?></span><strong><?=e($report['skipped'])?></strong><small><?=t('errors')?>: <?=e($report['errors'])?></small></div></section>
 <section class="panel coverage"><div><h2><?=t('coverage')?></h2><p class="<?=$report['complete']?'good':'risk-high'?>"><?=t($report['complete']?'complete':'partial')?></p><p class="muted"><?=t('limits')?></p><?php if($report['limited']):?><p class="alert"><?=t('truncated')?></p><?php endif;?></div><div class="stamp"><span><?=t('latest')?></span><strong><?=e(str_replace('T',' ',substr($report['date'],0,19)))?> UTC</strong><span><?=t('time')?>: <?=e($report['seconds'])?> s</span><form method="post"><?php token();?><button class="button secondary" name="action" value="export"><?=t('download')?></button></form></div></section>
 <?php endif;?>
+<section class="panel"><h2><?=t('advisory_title')?></h2><p class="muted"><?=t('advisory_hint')?></p>
+<p class="muted"><?=t('advisory_'.$advisory['status'])?></p>
+<?php if(in_array($advisory['status'],['current','stale'],true)):?>
+<p><?=t('advisory_updated')?>: <?=e($advisory['updated_at'])?> · <?=t('advisory_packages')?>: <?=e($advisory['packages'])?> · <?=t('findings')?>: <?=e(count($advisory['findings']))?></p>
+<?php if(!$advisory['kev_available']):?><p class="muted"><?=t('advisory_kev_unavailable')?></p><?php endif;?>
+<?php if($advisory['findings']):?><div class="table-wrap"><table><thead><tr><th><?=t('advisory_packages')?></th><th><?=t('advisory_id')?></th><th><?=t('advisory_kev')?></th></tr></thead><tbody>
+<?php foreach($advisory['findings'] as $item):?><tr><td><code><?=e($item['package'])?> @ <?=e($item['version'])?></code></td><td><a href="https://osv.dev/vulnerability/<?=e(rawurlencode($item['id']))?>" rel="noreferrer noopener" target="_blank"><?=e($item['id'])?></a><small><?=e(implode(', ',$item['cves']))?></small><small><?=e($item['summary'])?></small></td><td><?=t($item['known_exploited']===true?'advisory_kev_yes':($item['known_exploited']===false?'advisory_kev_no':'advisory_kev_unknown'))?></td></tr><?php endforeach;?>
+</tbody></table></div><?php endif;?>
+<?php endif;?></section>
 <section class="panel integrity"><div><h2><?=t('integrity')?></h2><p class="muted"><?=t($baseline?'baseline_present':'baseline_absent')?></p><?php if($report):?><p><?=t('status_'.$report['changes']['status'])?></p><div class="changes"><?php foreach(['new','modified','removed'] as $key):?><div><strong><?=e($report['changes'][$key])?></strong><span><?=t($key)?></span></div><?php endforeach;?></div><?php endif;?></div><form method="post" class="baseline"><?php token();?><p class="muted"><?=t('baseline_hint')?></p><label class="check"><input type="checkbox" name="confirm" value="yes" required><?=t('confirm')?></label><button class="button secondary" name="action" value="baseline"><?=t('baseline')?></button></form></section>
 <?php if($report):?><section class="panel results"><div class="section-header"><div><h2><?=t('findings')?></h2><p class="muted"><?=t('review')?></p></div><form method="get" class="filter"><label for="severity"><?=t('filter')?></label><div><select id="severity" name="severity"><?php foreach(['all','high','medium','info'] as $s):?><option value="<?=e($s)?>" <?=$filter===$s?'selected':''?>><?=t($s)?></option><?php endforeach;?></select><button class="button secondary"><?=t('apply')?></button></div></form></div><div class="table-wrap"><table><thead><tr><th><?=t('severity')?></th><th><?=t('rule')?></th><th><?=t('file')?></th></tr></thead><tbody><?php $shown=0; foreach($report['findings'] as $f): if($filter!=='all'&&$f['severity']!==$filter) continue; ++$shown;?><tr><td><span class="pill <?=e($f['severity'])?>"><?=t($f['severity'])?></span></td><td><strong><?=t($f['category'])?></strong><small><?=e($f['id'])?></small></td><td><code><?=e($f['file'])?><?=($f['line']>0?':'.e($f['line']):'')?></code></td></tr><?php endforeach;if(!$shown):?><tr><td colspan="3"><?=t('zero')?></td></tr><?php endif;?></tbody></table></div><details><summary><?=t('how')?></summary><p><?=t('guide')?></p></details></section><?php endif;?>
 <p class="muted bottom"><?=t('limit_note')?></p>

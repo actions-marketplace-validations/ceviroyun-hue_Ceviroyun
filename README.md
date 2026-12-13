@@ -5,18 +5,30 @@
 
 ## Türkçe
 
-**PHP Security Scanner**, cPanel ve paylaşımlı hosting ortamları için geliştirilmiş, açık kaynaklı, kendi sunucunuzda çalışan salt okunur PHP güvenlik tarayıcısıdır. Veritabanı, Composer veya haricî API gerektirmez. Tespit edilen kodu çalıştırmaz, kaynak dosyalarını değiştirmez veya silmez.
+**PHP Security Scanner**, cPanel ve paylaşımlı hosting ortamları için geliştirilmiş, açık kaynaklı, kendi sunucunuzda çalışan salt okunur PHP güvenlik tarayıcısıdır. Temel tarama veritabanı, Composer veya haricî API gerektirmez. Tespit edilen kodu çalıştırmaz, kaynak dosyalarını değiştirmez veya silmez.
 
 ### Neleri inceler?
 
 | Özellik | İşlev |
 |---|---|
-| Zararlı kod göstergeleri | Olası web shell, kod gizleme ve görsel dosyalarına gizlenmiş PHP kodu |
+| Zararlı kod göstergeleri | Olası web shell (c99, Webr00t ve bypass-shell ad göstergeleri), birlikte görülen risk işaretleri, görsel/log içinde PHP, şüpheli dosya uzantıları ve uyumsuz görsel başlıkları |
 | Statik güvenlik analizi | Olası SQL injection, XSS, güvensiz dosya dahil etme, nesne çözümleme ve doğrudan kullanıcı girdisiyle dosya erişimi |
 | Gizli bilgi kontrolü | Potansiyel gömülü erişim anahtarları ve tırnaklı/tırnaksız .env değerleri |
+| Bilinen paket açıkları (isteğe bağlı) | OSV/CVE ve CISA KEV; kök composer.lock sürümleri, son güncelleme ve özel önbellek |
 | Dosya bütünlüğü | SHA-256 ile güvenilir referansa göre yeni, değişen ve kayıp dosyalar |
 | Yönetim paneli | Türkçe/İngilizce, mobil uyumlu arayüz, önem filtreleri ve JSON rapor |
 | Güvenli çalışma | Yerel dizin sınırı, oturum ve CSRF kontrolleri, giriş sınırı; otomatik silme yok |
+
+### Güncel güvenlik duyuruları — CVE / OSV / CISA KEV
+
+PHP 8.1+ ve cURL ile isteğe bağlı olarak **kendi projenizin** kök `composer.lock` dosyasındaki Packagist paketleri güncel güvenlik duyurularına göre sorgulanabilir. OSV API'sine yalnızca paket adları ve sürümleri iletilir. CISA KEV, bilinen aktif sömürü listesi olarak ayrı bir öncelik sinyali sağlar. Web paneli ağ isteği yapmaz; sonucu özel önbellekten okur.
+
+```sh
+cd /home/CPANEL_KULLANICI/php-security-scanner-private
+php bin/advisories.php refresh --allow-network
+```
+
+24 saati aşan önbellek eski olarak işaretlenir; kilit dosyası değişince önceki eşleşmeler gösterilmez. KEV alınamazsa sömürü durumu bilinmiyor olarak gösterilir. Metasploit veya exploit kodları çalıştırılmaz. [Ayrıntılı Türkçe rehber](README.tr.md#güncel-paket-açığı-kontrolü-cve).
 
 ### Görselli hızlı başlangıç
 
@@ -27,6 +39,12 @@
 ![Tarama panelinin dört adımlı kullanım akışı](docs/images/kullanim-akisi.png)
 
 *Görseller kurulum ve kullanım şemalarıdır; panelin gerçek ekran görüntüsü değildir.*
+
+### Örnek tespit raporu
+
+![v1.2.0 örnek tarama: 6 sentetik dosya, 5 bulgu, 1 yüksek ve 4 orta](docs/images/tespit-raporu.png)
+
+Görsel gerçek yerel test çıktısındaki sonuçlardan oluşturulmuş bir şemadır. Bir müşteri sitesinin raporu veya panel ekran görüntüsü değildir. Tekrar üretmek için `php tests/demo-report.php` çalıştırın.
 
 ### Kurulum ve kullanım
 
@@ -41,16 +59,16 @@
 
 ## English
 
-A lightweight, self-hosted, read-only PHP security review assistant for cPanel and shared hosting. No database, Composer, external API, telemetry, or execution of scanned source.
+A lightweight, self-hosted, read-only PHP security review assistant for cPanel and shared hosting. Core scans require no database, Composer, external API, telemetry, or execution of scanned source. The optional CLI advisory refresh uses OSV and CISA KEV over verified HTTPS.
 
-**Version:** 1.1.0 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+**Version:** 1.2.0 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
 
 [ Türkçe kurulum ve kullanım ](README.tr.md) · [Security policy](SECURITY.md) · [Test results](TEST-RESULTS.md)
 
 ## What it does
 
-- Heuristic signatures for potential web shells, obfuscation, unsafe direct input in SQL, output, includes, deserialization, uploads and direct user input to filesystem calls.
-- Detects possible embedded credentials (including unquoted dotenv values) and PHP code in image-like files; reports rule IDs and line numbers, never the matched source or credential value.
+- Heuristic signatures for potential web shells (c99, Webr00t and bypass-shell name indicators, not family attribution), combined suspicious indicators, obfuscation, unsafe direct input in SQL, output, includes, deserialization, uploads and direct user input to filesystem calls.
+- Detects possible embedded credentials (including unquoted dotenv values) and PHP tags in image/log/unexpected file types, suspicious double extensions and mismatched image headers; reports rule IDs and line numbers, never the matched source or credential value.
 - SHA-256 file integrity comparison with an explicitly trusted baseline: new, modified and missing files.
 - World-writable file detection, bounded local traversal, no symbolic-link following, no automatic remediation.
 - Responsive TR/EN dashboard, severity filters, private JSON reports and CLI scanning.
@@ -60,7 +78,11 @@ This tool does **not** prove that a website is secure or that a finding is explo
 
 ## Quick start (illustrated)
 
-See the [directory layout](docs/images/cpanel-kurulum.png), [usage flow](docs/images/kullanim-akisi.png) and [Turkish installation guide](README.tr.md). These are explanatory diagrams, not screenshots. [Download source ZIP](https://github.com/ceviroyun-hue/Ceviroyun/archive/refs/heads/main.zip).
+See the [directory layout](docs/images/cpanel-kurulum.png), [usage flow](docs/images/kullanim-akisi.png), [illustrated sample findings](docs/images/tespit-raporu.png) and [Turkish installation guide](README.tr.md). These are explanatory diagrams, not screenshots. [Download source ZIP](https://github.com/ceviroyun-hue/Ceviroyun/archive/refs/heads/main.zip).
+
+## Optional advisory refresh
+
+Run `php bin/advisories.php refresh --allow-network` from the private directory with PHP cURL and HTTPS egress. Only exact package names and versions from the root Composer lock are sent to [OSV](https://google.github.io/osv.dev/post-v1-query/); [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) is downloaded for CVE alias prioritization. The authenticated dashboard and JSON export read a private cache, flag data older than 24 hours, and invalidate results after a lockfile change. API errors preserve the previous cache. No exploits, active probes, or Metasploit modules are executed. No lockfile means no advisory coverage; this is not a scan of PHP itself, WordPress plugins or operating-system packages. Verify actually deployed versions, including patched/backported versions, with your vendor. See [tests](TEST-RESULTS.md).
 
 ## Requirements
 

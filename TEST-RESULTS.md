@@ -1,6 +1,20 @@
 # Test results / Test sonuçları
 
-## Version 1.1.0 — current local results
+## Version 1.2.0 — local regression results
+
+| Runtime | Scanner incl. shell indicators | Advisory fixtures |
+|---|---:|---:|
+| PHP 8.1.34 | 57/57 | 16/16 |
+| PHP 8.2.36 | 57/57 | 16/16 |
+| PHP 8.3.37 | 57/57 | 16/16 |
+| PHP 8.4.28 | 57/57 | 16/16 |
+| PHP 8.5.13 | 57/57 | 16/16 |
+
+365/365 local scanner/advisory fixture checks and 15/15 controller simulation checks on PHP 8.1.34. Shell, log and image detection tests use inert PHP comments, synthetic filenames and harmless image fixtures, not live shell samples. The advisory tests use invented package names and IDs, not real vulnerability claims, and simulate API responses. Real outbound OSV and CISA requests, current feed availability, actual HTTP session transport, cPanel deployment and actual mobile rendering are not verified. See tests/advisories.php and the captured tests/results-v1.2.txt.
+
+The illustrative report in docs/images/tespit-raporu.png was generated from a separate real local PHP 8.1 CLI run: 6 synthetic files, 5 indicators (1 high / 4 medium), 0 read errors. Run `php tests/demo-report.php` to reproduce. It is a diagram, not a browser screenshot.
+
+## Version 1.1.0 — historical local results
 
 PHP-WASM CLI scanner regression checks run on each version below. The existing controller simulation was repeated on PHP 8.1.
 

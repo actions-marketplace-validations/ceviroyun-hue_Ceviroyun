@@ -1,6 +1,8 @@
 """CLI request simulation, not an HTTP/session-cookie integration or cPanel deployment."""
 import base64
 import json
+import hashlib
+import datetime
 import os
 import pathlib
 import re
@@ -23,6 +25,17 @@ with tempfile.TemporaryDirectory(prefix="pss-controller-") as tmp:
         [php, str(private / "bin/install.php"), str(web), "admin"], text=True
     )
     password = re.search(r"^Password: (.+)$", credentials, re.M)[1]
+    lock = web / "composer.lock"
+    lock.write_text(json.dumps({"packages": [{"name": "example/demo", "version": "1.0.0"}]}))
+    data_dir = private / "data"
+    data_dir.mkdir(exist_ok=True)
+    (data_dir / "advisories.json").write_text(json.dumps({
+        "schema": 1, "lock_hash": hashlib.sha256(lock.read_bytes()).hexdigest(),
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "packages": 1,
+        "kev_available": True,
+        "findings": [{"package": "example/demo", "version": "1.0.0", "id": "TEST-001",
+                      "cves": ["CVE-2099-0001"], "known_exploited": True, "summary": "<script>fixture</script>"}]
+    }))
     sessions = private / "data/sessions"
     wrapper = base / "request.php"
     wrapper.write_text("""<?php
@@ -72,12 +85,16 @@ require __DIR__.'/public_html/scanner/index.php';
     page = run(sid=new)
     tok = csrf(page)
     check("Authenticated dashboard renders", "Security overview" in page)
+    check("Advisory cache shown and HTML escaped", "TEST-001" in page and "Known exploited (prioritize)" in page and "&lt;script&gt;fixture&lt;/script&gt;" in page and "<script>fixture</script>" not in page)
     post(new, tok, "scan")
     page = run(sid=new)
     tok = csrf(page)
     check("Scan report generated", "Scan coverage" in page)
     report = json.loads(post(new, tok, "export"))
     check("Authenticated JSON report", "findings" in report and "hashes" not in report)
+    check("Advisory data in authenticated export", report["advisories"]["status"] == "current" and report["advisories"]["findings"][0]["id"] == "TEST-001")
+    lock.write_text(json.dumps({"packages": [{"name": "example/demo", "version": "1.0.1"}]}))
+    check("Changed lockfile hides obsolete advisories", "Lockfile changed" in run(sid=new) and "TEST-001" not in run(sid=new))
     page = post(new, tok, "baseline")
     check("Baseline requires confirmation", "Review confirmation is required" in page)
     post(new, tok, "baseline", confirm="yes")
