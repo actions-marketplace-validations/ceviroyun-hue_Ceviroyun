@@ -5,7 +5,7 @@ namespace PSS;
 
 final class Scanner
 {
-    public const VERSION = '1.2.0';
+    public const VERSION = '1.3.0';
     // Heuristics, not proof of exploitability. Do not include matched source in findings.
     private const RULES = [
         ['M001','high','shell','~\\b(?:eval|assert)\\s*\\(\\s*(?:base64_decode|gzinflate|gzuncompress|str_rot13)\\s*\\(~i'],
@@ -116,6 +116,7 @@ final class Scanner
             $tag=preg_match('~<\?php(?=\s|$)|<\?=~i',$data,$tagMatch,PREG_OFFSET_CAPTURE)===1;
             $php=in_array($ext,self::PHP_EXT,true) || $tag;
             $basename=strtolower(basename($path));
+            foreach (ConfigReview::inspect($basename,$data) as $f) $add($f['id'],$f['severity'],$f['category'],$relative,$f['line']);
             $image=in_array($ext,['jpg','jpeg','png','gif','webp','ico'],true);
             $log=$ext==='log' || preg_match('~(?:^|[._-])log(?:[._-]|$)|^(?:error_log|access_log)(?:[._-]|$)~i',$basename)===1;
             if ($tag && $log) $add('M009','medium','log_php',$relative,substr_count(substr($data,0,$tagMatch[0][1]),"\n")+1);

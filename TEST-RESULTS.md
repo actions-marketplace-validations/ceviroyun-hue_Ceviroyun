@@ -1,5 +1,17 @@
 # Test results / Test sonuçları
 
+## Version 1.3.0 — local regression results
+
+| Runtime | Scanner | Advisory fixtures | Configuration/history/monitor |
+|---|---:|---:|---:|
+| PHP 8.1.34 | 57/57 | 16/16 | 25/25 |
+| PHP 8.2.36 | 57/57 | 16/16 | 25/25 |
+| PHP 8.3.37 | 57/57 | 16/16 | 25/25 |
+| PHP 8.4.28 | 57/57 | 16/16 | 25/25 |
+| PHP 8.5.13 | 57/57 | 16/16 | 25/25 |
+
+490/490 local scanner, advisory and operational checks; 20/20 PHP 8.1 controller simulation checks (510 total). The simulation invokes actual CLI monitor against a temporary directory and checks that an integrity alert contains no filename. No real host cron, email delivery, live advisory API, production HTTP or external system was tested. Configuration findings report textual indicators, not verified active server settings. See tests/results-v1.3.txt.
+
 ## Version 1.2.0 — local regression results
 
 | Runtime | Scanner incl. shell indicators | Advisory fixtures |

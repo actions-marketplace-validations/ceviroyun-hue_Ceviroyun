@@ -4,7 +4,33 @@
 
 PHP 8.1+, cPanel ve paylaşımlı hosting için kendi sunucunuzda çalışan salt okunur güvenlik inceleme aracı. Temel yerel tarama veritabanı, Composer, API veya dış ağ bağlantısı gerektirmez.
 
-**Sürüm:** 1.2.0 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+**Sürüm:** 1.3.0 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+
+## Zamanlanmış tarama ve geçmiş
+
+1. Panelde **Tarama başlat** düğmesiyle ilk taramayı tamamlayın. Site dosyalarının temizliğini bağımsız doğrularsanız güvenilir referans oluşturun.
+2. cPanel → **Cron Jobs / Cron İşleri** → hostinginizin izin verdiği aralıkta, örneğin günlük bir görev oluşturun.
+3. PHP CLI yolunuz ve kullanıcı dizininiz hostinginizde farklı olabilir. Komutu gerçek özel dizine göre uyarlayın:
+
+```sh
+php /home/CPANEL_KULLANICI/php-security-scanner-private/bin/scan.php monitor
+```
+
+4. Hosting cron çıktısını mail ile iletebiliyorsa cPanel'de kendi adresinizi ayarlayın. Uygulama doğrudan mail, Telegram veya ağ isteği göndermiyor. Uyarı metni yalnızca sayısal özet içerir; kaynak ve dosya isimleri yoktur. Orta önem bulguları tek başına cron uyarısı oluşturmaz. Referans yoksa dosya değişikliği kıyaslanamaz.
+5. Panelin **Tarama geçmişi** bölümünde en son 30 özet, tarih, tarama yöntemi, önem sayısı ve kapsam görünür. Yalnızca aynı kapsam/sürümde, tamamlanmış ve kesilmemiş iki olağan tarama arasında sayı farkı gösterilir. Sayı farkı benzersiz yeni bulgu sayısı değildir.
+
+## cPanel yapılandırma kontrolü
+
+| Kural | Kontrol |
+|---|---|
+| C001 | Hata gösterimi açık olabilecek yapılandırma |
+| C002 | Otomatik dosya dahil etme yönergesi (meşru olabilir) |
+| C003 | Uzak dosya dahil etme ayarı |
+| C004 | Dizin listeleme yönergesi |
+| C005 | Oturum çerezi koruma ayarları |
+| C006 | Yapılandırma incelemesi 256 KiB ile sınırlı |
+
+Yalnızca tarama kökünde erişilebilen .htaccess, .user.ini ve php.ini dosyalarının metnini inceleyip kural ve satır bilgisi döndürür. Bu ayarların sunucuda gerçekten geçerli olup olmadığını doğrulamaz ve ayar değerlerini rapora taşımaz. Yorumları atlar fakat tam bir Apache/PHP yapılandırma ayrıştırıcısı değildir. Otomatik düzenleme yoktur. [PHP ayarları](https://www.php.net/manual/en/ini.core.php) · [PHP hata ayarları](https://www.php.net/manual/en/errorfunc.configuration.php).
 
 ## Güncel paket açığı kontrolü (CVE)
 

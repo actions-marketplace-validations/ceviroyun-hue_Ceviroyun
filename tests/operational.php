@@ -1,0 +1,53 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__).'/private/src/bootstrap.php';
+use PSS\ConfigReview;
+use PSS\History;
+use PSS\Store;
+use PSS\Scanner;
+$n=0;
+function check(string $label,bool $ok):void {global $n;if(!$ok)throw new RuntimeException($label);++$n;echo "PASS $label\n";}
+$ids=static fn($name,$data)=>array_column(ConfigReview::inspect($name,$data),'id');
+check('Config debug enabled',$ids('php.ini',"display_errors = On")===['C001']);
+check('Config error disabled and commented',$ids('.user.ini',";display_errors=On\ndisplay_errors=Off")===[]);
+check('Config auto include review',$ids('.user.ini','auto_prepend_file = harmless-example.php')===['C002']);
+check('Config auto include none ignored',$ids('php.ini',"auto_prepend_file=none\nauto_append_file=''")===[]);
+check('Config remote include flagged',$ids('php.ini','allow_url_include=1')===['C003']);
+check('Config indexes enabled',$ids('.htaccess','Options +Indexes')===['C004']);
+check('Config indexes disabled ignored',$ids('.htaccess',"Options -Indexes\n# Options +Indexes")===[]);
+check('Config cookie flags disabled',$ids('.user.ini','session.cookie_httponly=Off')===['C005']);
+check('Config unrelated file ignored',$ids('notes.txt','display_errors=On')===[]);
+check('Config cap visible',in_array('C006',$ids('php.ini',str_repeat(' ',262145)),true));
+$root=sys_get_temp_dir().'/pss-ops-'.bin2hex(random_bytes(8));mkdir($root,0700);
+try {
+    file_put_contents($root.'/.user.ini',"display_errors=On\nauto_prepend_file=harmless-example.php\n");
+    chmod($root.'/.user.ini',0644);
+    $report=Scanner::run(['scan_root'=>$root,'max_files'=>20,'max_bytes'=>1048576,'seconds'=>10]);
+    check('Scanner attaches config findings',in_array('C001',array_column($report['findings'],'id'),true)&&in_array('C002',array_column($report['findings'],'id'),true));
+    check('Config value never in report',!str_contains(json_encode($report),'harmless-example.php'));
+    $h=History::append(null,$report,'cli');
+    check('History no filenames, source, or hashes',!str_contains(json_encode($h),'.user.ini')&&!isset($h['entries'][0]['hashes'],$h['entries'][0]['findings']));
+    check('History one entry no comparison',History::comparison($h)===null);
+    $next=$report;$next['total']++;$next['severity_counts']['high']++;
+    $h2=History::append($h,$next,'monitor');
+    check('Comparable counts tracked',History::comparison($h2)===['high'=>1,'total'=>1]);
+    $other=$next;$other['scope']='different';
+    check('Different scope not comparable',History::comparison(History::append($h2,$other,'cli'))===null);
+    $other=$next;$other['complete']=false;
+    check('Partial scan not comparable',History::comparison(History::append($h2,$other,'cli'))===null);
+    check('Baseline not compared',History::comparison(History::append($h2,$next,'baseline'))===null);
+    for($i=0;$i<40;$i++)$h2=History::append($h2,$next,'monitor');
+    check('History bounded to 30',count($h2['entries'])===30);
+    $store=new Store($root.'/private');$store->write('history',$h2);
+    check('History private storage roundtrip',count($store->read('history')['entries'])===30);
+    $clean=$report;$clean['severity_counts']['high']=0;
+    check('Monitor quiet for no high or integrity findings',History::alert($clean)===null);
+    check('High finding creates alert',str_contains(History::alert($next),'High indicators: 1'));
+    $clean['changes']['modified']=1;
+    check('Integrity change alerts without path',str_contains(History::alert($clean),'integrity differences: 1')&&!str_contains(History::alert($clean),$root));
+    $clean['changes']['modified']=0;$clean['advisories']=['status'=>'current','findings'=>[['known_exploited'=>true]]];
+    check('Current known exploited advisory alerts',str_contains(History::alert($clean),'known-exploited advisory matches: 1'));
+    $clean['advisories']['status']='stale';
+    check('Stale advisory not reported as current alert',History::alert($clean)===null);
+} finally {unlink($root.'/.user.ini');if(is_dir($root.'/private')) {foreach(glob($root.'/private/*')as $f)unlink($f);rmdir($root.'/private');}rmdir($root);}
+echo "$n operational checks passed\n";

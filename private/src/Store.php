@@ -11,7 +11,7 @@ final class Store
     }
     private function path(string $name): string
     {
-        if (!in_array($name,['report','baseline','attempts','lock','advisories'],true)) throw new \InvalidArgumentException('Invalid storage key.');
+        if (!in_array($name,['report','baseline','attempts','lock','advisories','history'],true)) throw new \InvalidArgumentException('Invalid storage key.');
         return $this->dir.'/'.$name.'.json';
     }
     public function read(string $name): ?array

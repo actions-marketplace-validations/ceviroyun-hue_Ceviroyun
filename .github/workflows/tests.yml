@@ -19,4 +19,5 @@ jobs:
       - run: find private public tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php tests/run.php
       - run: php tests/advisories.php
+      - run: php tests/operational.php
       - run: python3 tests/controller.py

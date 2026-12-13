@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Added text-only PHP/Apache configuration indicators C001–C006.
+- Added bounded 30-entry private scan history and comparable count deltas.
+- Added CLI monitor mode with path-free alerts suitable for optional hosting cron mail.
+- Added configuration, history and scheduled monitor regression tests.
+
 ## 1.2.0
 
 - Added M009–M012 log-like file PHP markers, image header checks, unexpected file types and suspicious double extensions.

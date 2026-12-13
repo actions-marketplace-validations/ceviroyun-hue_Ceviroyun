@@ -4,6 +4,8 @@ require_once __DIR__.'/Scanner.php';
 require_once __DIR__.'/Store.php';
 require_once __DIR__.'/Auth.php';
 require_once __DIR__.'/Advisories.php';
+require_once __DIR__.'/History.php';
+require_once __DIR__.'/ConfigReview.php';
 
 function pss_config(string $private, ?string $webroot=null): array {
     $private=realpath($private);

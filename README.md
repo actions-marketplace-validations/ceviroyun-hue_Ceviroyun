@@ -17,9 +17,21 @@
 | Statik güvenlik analizi | Olası SQL injection, XSS, güvensiz dosya dahil etme, nesne çözümleme ve doğrudan kullanıcı girdisiyle dosya erişimi |
 | Gizli bilgi kontrolü | Potansiyel gömülü erişim anahtarları ve tırnaklı/tırnaksız .env değerleri |
 | Bilinen paket açıkları (isteğe bağlı) | OSV/CVE ve CISA KEV; kök composer.lock sürümleri, son güncelleme ve özel önbellek |
+| cPanel yapılandırma incelemesi | .htaccess, .user.ini, php.ini risk göstergeleri; etkin sunucu ayarlarının doğrulanması değildir |
+| Tarama geçmişi ve zamanlama | Son 30 özel özet, karşılaştırma ve isteğe bağlı CLI monitor |
 | Dosya bütünlüğü | SHA-256 ile güvenilir referansa göre yeni, değişen ve kayıp dosyalar |
 | Yönetim paneli | Türkçe/İngilizce, mobil uyumlu arayüz, önem filtreleri ve JSON rapor |
 | Güvenli çalışma | Yerel dizin sınırı, oturum ve CSRF kontrolleri, giriş sınırı; otomatik silme yok |
+
+### Zamanlanmış güvenlik takibi (v1.3.0)
+
+cPanel Cron Jobs bölümünden aşağıdaki komutu kendi kullanıcı yolunuza uyarlayarak planlayabilirsiniz. Bu komut yerel taramayı çalıştırır, özel raporu ve son 30 özetlik geçmişi günceller:
+
+```sh
+php /home/CPANEL_KULLANICI/php-security-scanner-private/bin/scan.php monitor
+```
+
+Yüksek önem göstergesi, güvenilir referansa göre dosya farkı, güncel bilinen sömürü eşleşmesi veya kısmi/sınırlandırılmış tarama varsa dosya adı veya kaynak kod içermeyen uyarı üretir. Normal durumda çıktı üretmez. Hosting cron e-posta desteği varsa bildirim adresini siz ayarlayabilirsiniz; uygulama kendi başına e-posta veya Telegram isteği göndermez. [Türkçe ayrıntılar](README.tr.md#zamanlanmış-tarama-ve-geçmiş).
 
 ### Güncel güvenlik duyuruları — CVE / OSV / CISA KEV
 
@@ -63,7 +75,7 @@ Görsel gerçek yerel test çıktısındaki sonuçlardan oluşturulmuş bir şem
 
 A lightweight, self-hosted, read-only PHP security review assistant for cPanel and shared hosting. Core scans require no database, Composer, external API, telemetry, or execution of scanned source. The optional CLI advisory refresh uses OSV and CISA KEV over verified HTTPS.
 
-**Version:** 1.2.0 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+**Version:** 1.3.0 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
 
 [ Türkçe kurulum ve kullanım ](README.tr.md) · [Security policy](SECURITY.md) · [Test results](TEST-RESULTS.md)
 
@@ -141,7 +153,7 @@ php bin/scan.php scan
 php bin/scan.php baseline --trusted
 ```
 
-Reports and reference hashes are stored in private `data/`. Keep that directory private (0700); files are created with 0600. CLI outputs JSON with relative filenames, not source text. Do not publish reports; filenames and findings are sensitive. Only the latest report and baseline are retained.
+Reports and reference hashes are stored in private `data/`. Keep that directory private (0700); files are created with 0600. CLI outputs JSON with relative filenames, not source text. Do not publish reports; filenames and findings are sensitive. The latest detailed report and baseline plus the most recent 30 path-free summary records are retained.
 
 ## Scan scope and limits
 
@@ -153,6 +165,8 @@ Do not scan an account-wide or shared directory that you do not control. Restric
 
 ```sh
 php tests/run.php
+php tests/advisories.php
+php tests/operational.php
 find private public tests -name '*.php' -print0 | xargs -0 -n1 php -l
 ```
 
