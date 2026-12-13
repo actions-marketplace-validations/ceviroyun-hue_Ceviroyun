@@ -18,11 +18,22 @@
 | Yönetim paneli | Türkçe/İngilizce, mobil uyumlu arayüz, önem filtreleri ve JSON rapor |
 | Güvenli çalışma | Yerel dizin sınırı, oturum ve CSRF kontrolleri, giriş sınırı; otomatik silme yok |
 
+### Görselli hızlı başlangıç
+
+![cPanel üzerinde özel ve herkese açık klasörlerin doğru yerleşimi](docs/images/cpanel-kurulum.png)
+
+**[Kaynak kodu ZIP olarak indir](https://github.com/ceviroyun-hue/Ceviroyun/archive/refs/heads/main.zip)** · [Adım adım Türkçe kurulum](README.tr.md#kurulum)
+
+![Tarama panelinin dört adımlı kullanım akışı](docs/images/kullanim-akisi.png)
+
+*Görseller kurulum ve kullanım şemalarıdır; panelin gerçek ekran görüntüsü değildir.*
+
 ### Kurulum ve kullanım
 
 1. GitHub'da **Code → Download ZIP** ile kaynak kodlarını indirin.
 2. [Türkçe cPanel kurulum rehberini](README.tr.md) uygulayın. Özel config, oturum ve raporları sunucunun herkese açık web dizininin dışında tutun.
 3. HTTPS üzerinden paneli açın, tarama başlatın ve her bulguyu elle doğrulayın.
+4. [Örnek raporun nasıl okunacağını ve sık karşılaşılan kurulum sorunlarını](README.tr.md#örnek-bulgular-nasıl-okunur) inceleyin.
 
 > Bu araç güvenlik açığı veya zararlı yazılımın kesin kanıtı değildir. Sezgisel kontroller yanlış pozitif ve yanlış negatif üretebilir. Yalnızca tarama izniniz olan yerel dosyaları inceleyin. Canlı ortamdan önce test ortamında deneyin.
 
@@ -46,6 +57,10 @@ A lightweight, self-hosted, read-only PHP security review assistant for cPanel a
 - Password hashing, server-side sessions, timeouts, CSRF validation, login throttling, HTTPS-only web access.
 
 This tool does **not** prove that a website is secure or that a finding is exploitable. It is a regex-based triage aid, not a malware signature feed, runtime antivirus, full data-flow analyzer, HTTP vulnerability scanner or dependency audit. Review results manually. There is no fabricated security score.
+
+## Quick start (illustrated)
+
+See the [directory layout](docs/images/cpanel-kurulum.png), [usage flow](docs/images/kullanim-akisi.png) and [Turkish installation guide](README.tr.md). These are explanatory diagrams, not screenshots. [Download source ZIP](https://github.com/ceviroyun-hue/Ceviroyun/archive/refs/heads/main.zip).
 
 ## Requirements
 

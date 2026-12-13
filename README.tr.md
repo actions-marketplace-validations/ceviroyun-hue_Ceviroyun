@@ -13,6 +13,10 @@ PHP 8.1+, cPanel ve paylaşımlı hosting için kendi sunucunuzda çalışan sal
 
 ## Kurulum
 
+![cPanel kurulum dizinlerinin görsel şeması](docs/images/cpanel-kurulum.png)
+
+[ZIP dosyasını indir](https://github.com/ceviroyun-hue/Ceviroyun/archive/refs/heads/main.zip). Telefonda GitHub uygulaması yerine tarayıcıdan bu bağlantıyı açabilirsiniz. cPanel Dosya Yöneticisi'nde arşivi **web kökü dışındaki** geçici bir klasörde açıp dosyaları aşağıdaki iki hedefe ayırın. İş bitince geçici arşivi kaldırın. Hostinginizin gerçek ev dizini /home2 gibi farklı bir yol olabilir; örneklerdeki yolları buna göre değiştirin.
+
 1. cPanel → MultiPHP Manager bölümünden PHP 8.1 veya üzerini seçin. Güncel güvenlik desteği alan bir PHP sürümü tercih edin. HTTPS kullanın.
 2. ZIP'i bilgisayarınızda açın. `public/` **içindeki** dosyaları sitenizin `public_html/scanner/` klasörüne yükleyin.
 3. `private/` **içindeki** dosyaları `/home/CPANEL_KULLANICI/php-security-scanner-private/` klasörüne yükleyin. Bu klasör hiçbir web sitesinin belge kökü altında bulunmamalıdır. ZIP arşivinin tamamını public_html içine yüklemeyin.
@@ -34,11 +38,47 @@ Standart dizin yerleşimi dışında kurulum yapılırsa, hosting yöneticisi `P
 
 ## Kullanım
 
+![Giriş, tarama, bulgu inceleme ve JSON raporu iş akışı](docs/images/kullanim-akisi.png)
+
+Bu görseller birer açıklayıcı şemadır, gerçek panel ekran görüntüsü değildir.
+
+1. Telefon ya da bilgisayarda HTTPS ile kurduğunuz paneli açın.
+2. Kurulumda seçtiğiniz kullanıcı adı ve üretilen parola ile giriş yapın.
+3. **Tarama başlat** düğmesine basın. Sayfa sonuçları gösterene kadar bekleyin.
+4. **Bulguları filtrele** menüsünden önce Yüksek, sonra Orta önem düzeyini inceleyin. Her dosya ve satırı güvenilir bir editörde kontrol edin.
+5. **JSON indir** ile raporu cihazınıza kaydedin. Başkalarıyla paylaşmadan önce dosya adlarını ve yolları kontrol edin.
+6. Dosyaların temiz olduğunu bağımsız olarak doğruladıysanız **Güvenilir referans kaydet** seçeneğini işaretleyip kaydedin. Bir sonraki tarama, yeni/değişen/kayıp dosyaları referans ile kıyaslar.
+
 - **Tarama başlat:** Sabit yerel dizinde kural eşleşmeleri arar, hiçbir site dosyasını silmez veya değiştirmez.
 - **Bulgular:** Yüksek, orta, bilgi düzeyinde incelenebilir. Kaynak satırı veya gizli anahtar değeri gösterilmez. Dosya adı ve satır numarası gösterilir.
 - **Güvenilir referans:** Site dosyalarının temiz olduğunu bağımsız olarak doğruladıktan sonra kaydedin. Sonraki taramalarda SHA-256 özetleri karşılaştırılır. Mevcut referansın üzerine yazılır.
 - **JSON indir:** Son raporu dışa aktarır. Raporları gizli tutun.
 - **EN/TR:** Dil seçimi. **Çıkış yap:** Oturumu sonlandırır.
+
+## Örnek bulgular nasıl okunur
+
+13 Aralık 2026 tarihinde, gerçek siteler yerine geçici ve çalıştırılmayan sentetik test dosyaları üzerinde PHP 8.1 CLI ile uygulamanın panel akışı çalıştırıldı. Çıktıda 5 ziyaret edilen/özeti alınan dosya, 4 bulgu (2 yüksek, 2 orta), 1 atlanan girdi ve 0 okuma hatası görüldü.
+
+| Önem | Kural | Örnek dosya | Nasıl yorumlanır? |
+|---|---|---|---|
+| Yüksek | M005 | demo-image.jpg | Görsel uzantılı dosyada PHP etiketi var; içeriğini güvenilir bir kopyayla karşılaştırın. |
+| Yüksek | S001 | demo-settings.php:2 | SQL oluşturma biçimi incelenmeli; parametreli sorgu kullanımı kontrol edilmeli. |
+| Orta | K003 | .env.example:1 | Olası erişim bilgisi; gerçek bir sır olup olmadığını doğrulayın. |
+| Orta | S002 | demo-search.php:2 | Kullanıcı girdisinin çıktıdaki kaçış/bağlam kontrolünü inceleyin. |
+
+Bu sonuçlar örnektir, gerçek müşteri sitesi veya gerçek saldırı bulgusu değildir. Kural eşleşmesi kesin açık kanıtı değildir. Örnek test dosyalarını canlı hostinginize yüklemeyin.
+
+## Sık karşılaşılan sorunlar
+
+| Belirti | Çözüm |
+|---|---|
+| 403 HTTPS required | Paneli HTTPS ile açın; SSL ve PHP HTTPS ayarını hosting sağlayıcınızla kontrol edin. Güvenlik kontrolünü kaldırmayın. |
+| 503 Installation unavailable | Özel dizinin konumunu, PHP sürümünü, config.php varlığını ve PHP dosya okuma yetkisini kontrol edin. |
+| Tarama kısmi tamamlandı | Süre/dosya sınırlarını ve okuma izinlerini kontrol edin. Kısmi sonuç tüm siteyi kapsamaz. |
+| Referans kaydedilemiyor | Sınır aşımı veya okuma hatalarını giderin; yalnızca tam tarama ve temizliği doğrulanmış dosyalarla referans oluşturun. |
+| Parolamı unuttum | Hosting hesabınızı kullanarak özel config.php içindeki parola özetini güvenilir yerel PHP ortamında yenileyin. Eski raporları veya özel dosyaları web köküne taşımayın. |
+
+## Komut satırı (CLI)
 
 CLI kullanımı:
 
