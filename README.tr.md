@@ -163,4 +163,11 @@ Testler: [TEST-RESULTS.md](TEST-RESULTS.md). Lisans: MIT. Proje sahibi: ceviroyu
 Kendi PHP deponuzda GitHub Actions veya Composer aracılığıyla tarayıcıyı
 kullanabilirsiniz. cPanel kurulumu değişmez; Composer zorunlu değildir.
 [GitHub Actions ve Composer entegrasyon rehberi](docs/integrations.md).
-Henüz Packagist kaydı veya doğrulanmış haricî proje kullanımı bulunmamaktadır.
+[GitHub Marketplace](https://github.com/marketplace/actions/ceviroyun-php-security-scanner) ve [Packagist](https://packagist.org/packages/ceviroyun-hue/php-security-scanner) yayınları aktiftir. Bağımsız haricî proje kullanımı henüz doğrulanmamıştır.
+
+```sh
+composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.1"
+php vendor/bin/pss-scan . --fail-on=high
+```
+
+[Gönüllü beta testleri ve katkı çağrısı](https://github.com/ceviroyun-hue/Ceviroyun/issues/3) — yalnızca yetkili test ortamlarında deneyin; gizli bilgi veya tam tarama raporu paylaşmayın.
