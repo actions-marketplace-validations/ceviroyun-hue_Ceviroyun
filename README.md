@@ -3,7 +3,7 @@
 ![PHP Security Scanner | PHP Güvenlik Tarayıcısı — proje kapağı](docs/images/proje-kapak.jpg)
 
 [![PHP checks](https://github.com/ceviroyun-hue/Ceviroyun/actions/workflows/tests.yml/badge.svg)](https://github.com/ceviroyun-hue/Ceviroyun/actions/workflows/tests.yml)
-[MIT License](LICENSE)
+[MIT License](LICENSE) · [GitHub Marketplace](https://github.com/marketplace/actions/ceviroyun-php-security-scanner) · [Packagist](https://packagist.org/packages/ceviroyun-hue/php-security-scanner)
 
 ## Türkçe
 
@@ -182,6 +182,13 @@ Authentication design guidance: [OWASP Authentication Cheat Sheet](https://cheat
 
 Run the independent, read-only CLI with `php bin/pss-scan /path/to/project`.
 Other repositories can use the reusable GitHub Action or install the package
-via Composer directly from GitHub. No web panel or database is required.
+via [Packagist](https://packagist.org/packages/ceviroyun-hue/php-security-scanner). No web panel or database is required.
 [GitHub Actions & Composer setup / Türkçe entegrasyon rehberi](docs/integrations.md).
-Packagist registration and independent downstream adoption are not yet verified.
+Marketplace and Packagist listings are live. Independent downstream adoption is not yet verified.
+
+```sh
+composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.1"
+php vendor/bin/pss-scan . --fail-on=high
+```
+
+**Community beta testing / Gönüllü beta testleri:** [Join the feedback and compatibility issue / Test sonuçlarını ve önerilerini paylaş](https://github.com/ceviroyun-hue/Ceviroyun/issues/3). Test only authorized staging environments or repositories. Never share private source, credentials or full scan reports.
