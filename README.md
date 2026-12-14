@@ -75,7 +75,7 @@ Görsel gerçek yerel test çıktısındaki sonuçlardan oluşturulmuş bir şem
 
 A lightweight, self-hosted, read-only PHP security review assistant for cPanel and shared hosting. Core scans require no database, Composer, external API, telemetry, or execution of scanned source. The optional CLI advisory refresh uses OSV and CISA KEV over verified HTTPS.
 
-**Version:** 1.4.0-beta.1 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+**Version:** 1.4.0-beta.2 · **Maintainer:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
 
 [ Türkçe kurulum ve kullanım ](README.tr.md) · [Security policy](SECURITY.md) · [Test results](TEST-RESULTS.md)
 
@@ -157,7 +157,7 @@ Reports and reference hashes are stored in private `data/`. Keep that directory 
 
 ## Scan scope and limits
 
-Defaults: 5,000 visited files; 2 MiB per file; 12 seconds for web (60 seconds minimum for CLI). Configure in private `config.php`. The traversal skips symlinks, nonregular files, oversized files, explicit exclusions, `.git`, `vendor` and `node_modules` directory trees. Signature analysis applies primarily to PHP and recognized text files; hashing covers the other readable regular files within limits. A report has separate visit/hash/skip/error counts, and lists up to 2,000 findings. One matching line per rule per file is recorded; counters include matches omitted by the list cap. A completed traversal is not full coverage. Partial scans do not infer deletions, and incomplete or truncated scans cannot become baselines. A baseline covers only files successfully hashed; files exceeding limits cannot be compared. Changing the root, exclusions or per-file byte limit invalidates the baseline.
+Defaults: 5,000 visited files; 2 MiB per file; 12 seconds for web (60 seconds minimum for CLI). Configure in private `config.php`. The traversal skips symlinks, nonregular files, oversized files, explicit exclusions, `.git`, `vendor` and `node_modules` directory trees. Signature analysis applies primarily to PHP and recognized text files; hashing covers the other readable regular files within limits. A report has separate visit/hash/skip/error counts, and lists up to 2,000 findings. One matching line per rule per file is recorded; counters include matches omitted by the list cap. When the cap is reached, higher-severity findings replace lower-severity details so the limited report prioritizes urgent review. A completed traversal is not full coverage. Partial scans do not infer deletions, and incomplete or truncated scans cannot become baselines. A baseline covers only files successfully hashed; files exceeding limits cannot be compared. Changing the root, exclusions or per-file byte limit invalidates the baseline.
 
 Do not scan an account-wide or shared directory that you do not control. Restrict PHP filesystem access at the OS/hosting layer. Scanning active sites can see concurrently changing files, so the report is not a filesystem snapshot. A hostile process with write access to the scanner's private directory or changes during traversal is outside this tool's threat model. Back up the site and have a qualified person inspect suspected compromise. No clean-up actions are included.
 
@@ -187,7 +187,7 @@ via [Packagist](https://packagist.org/packages/ceviroyun-hue/php-security-scanne
 Marketplace and Packagist listings are live. Independent downstream adoption is not yet verified.
 
 ```sh
-composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.1"
+composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.2"
 php vendor/bin/pss-scan . --fail-on=high
 ```
 

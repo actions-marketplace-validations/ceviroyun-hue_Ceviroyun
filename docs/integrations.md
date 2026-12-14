@@ -52,7 +52,7 @@ Always independently review indicators and false positives.
 The beta is listed on [Packagist](https://packagist.org/packages/ceviroyun-hue/php-security-scanner). In a **trusted** PHP project, install the development dependency:
 
 ```sh
-composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.1"
+composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.2"
 php vendor/bin/pss-scan . --fail-on=high
 ```
 

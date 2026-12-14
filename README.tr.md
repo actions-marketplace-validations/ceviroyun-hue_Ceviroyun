@@ -4,7 +4,7 @@
 
 PHP 8.1+, cPanel ve paylaşımlı hosting için kendi sunucunuzda çalışan salt okunur güvenlik inceleme aracı. Temel yerel tarama veritabanı, Composer, API veya dış ağ bağlantısı gerektirmez.
 
-**Sürüm:** 1.4.0-beta.1 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
+**Sürüm:** 1.4.0-beta.2 · **Proje sahibi:** [ceviroyun-hue](https://github.com/ceviroyun-hue) · MIT
 
 ## Zamanlanmış tarama ve geçmiş
 
@@ -152,7 +152,7 @@ php bin/scan.php scan
 php bin/scan.php baseline --trusted
 ```
 
-Varsayılan sınırlar: 5.000 ziyaret edilen dosya, dosya başına 2 MiB, web taraması için 12 saniye. CLI en az 60 saniye tarama süresine izin verir. Özel config.php üzerinden sınırlar değiştirilebilir. Sembolik bağlantılar, özel hariç tutulan yollar, .git, vendor, node_modules, büyük dosyalar ve normal dosya olmayan girdiler atlanır. En fazla 2.000 bulgu listelenir. Tamamlanan tarama bile atlanan dosyaları kapsamaz; kısmi taramada silinme çıkarımı yapılmaz. Referans, sadece başarıyla özeti alınmış dosyaları kapsar.
+Varsayılan sınırlar: 5.000 ziyaret edilen dosya, dosya başına 2 MiB, web taraması için 12 saniye. CLI en az 60 saniye tarama süresine izin verir. Özel config.php üzerinden sınırlar değiştirilebilir. Sembolik bağlantılar, özel hariç tutulan yollar, .git, vendor, node_modules, büyük dosyalar ve normal dosya olmayan girdiler atlanır. En fazla 2.000 bulgu listelenir; sınır dolduğunda yüksek önem düzeyindeki bulgular daha düşük önem düzeyindekilerin yerine öncelikli olarak tutulur. Sayaçlar tüm tespitleri içerir. Tamamlanan tarama bile atlanan dosyaları kapsamaz; kısmi taramada silinme çıkarımı yapılmaz. Referans, sadece başarıyla özeti alınmış dosyaları kapsar.
 
 **Önemli:** Sezgisel statik analiz bulgusu bir güvenlik açığının veya zararlı yazılımın kesin kanıtı değildir. Yanlış pozitif ve yanlış negatif oluşabilir. Canlı saldırı yapmaz ve siteye uzaktan erişim denemez. Sunucuda hareket halindeki dosyalar değişebileceğinden tutarlı bir anlık görüntü garanti edilmez. Paylaşımlı ortamda yalnızca size ait veya tarama yetkinizin bulunduğu klasörleri tarayın. Özel klasörün güvenliği hosting hesabınıza bağlıdır; ele geçirilmiş bir işlem özel raporları da değiştirebilir.
 
@@ -166,7 +166,7 @@ kullanabilirsiniz. cPanel kurulumu değişmez; Composer zorunlu değildir.
 [GitHub Marketplace](https://github.com/marketplace/actions/ceviroyun-php-security-scanner) ve [Packagist](https://packagist.org/packages/ceviroyun-hue/php-security-scanner) yayınları aktiftir. Bağımsız haricî proje kullanımı henüz doğrulanmamıştır.
 
 ```sh
-composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.1"
+composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.2"
 php vendor/bin/pss-scan . --fail-on=high
 ```
 

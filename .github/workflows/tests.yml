@@ -30,7 +30,7 @@ jobs:
           consumer=$(mktemp -d)
           trap 'rm -rf -- "$consumer"' EXIT
           cd "$consumer"
-          printf '{"name":"test/consumer","repositories":[{"type":"path","url":"%s","options":{"symlink":false,"versions":{"ceviroyun-hue/php-security-scanner":"1.4.0-beta.1"}}}],"require-dev":{"ceviroyun-hue/php-security-scanner":"1.4.0-beta.1"},"config":{"allow-plugins":false}}\n' "$GITHUB_WORKSPACE" > composer.json
+          printf '{"name":"test/consumer","repositories":[{"type":"path","url":"%s","options":{"symlink":false,"versions":{"ceviroyun-hue/php-security-scanner":"1.4.0-beta.2"}}}],"require-dev":{"ceviroyun-hue/php-security-scanner":"1.4.0-beta.2"},"config":{"allow-plugins":false}}\n' "$GITHUB_WORKSPACE" > composer.json
           composer install --no-interaction --no-plugins --no-scripts
           mkdir sample
           printf '<?php echo "hello";\n' > sample/index.php

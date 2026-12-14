@@ -1,5 +1,9 @@
 # Test results / Test sonuçları
 
+## 1.4.0-beta.2 — Report priority regression
+
+The priority-retention fix merged in [PR #4](https://github.com/ceviroyun-hue/Ceviroyun/pull/4). The [PR run](https://github.com/ceviroyun-hue/Ceviroyun/actions/runs/49221380369) and [main run](https://github.com/ceviroyun-hue/Ceviroyun/actions/runs/49221457282) both completed successfully on PHP 8.1–8.5. The 2,002-file synthetic regression verifies the capped 2,000-detail list, the full counters, and retention of the late high-severity indicator. These runs cover the fix prior to the beta.2 version bump; consult the release's own CI run for its final commit. No live cPanel or external adoption testing is claimed.
+
 ## Version 1.3.0 — local regression results
 
 | Runtime | Scanner | Advisory fixtures | Configuration/history/monitor |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0-beta.2 — Priority-preserving reports
+
+- Fixed the bounded finding list to keep higher-severity indicators visible after the 2,000-detail limit is reached, without changing full counts or the limited flag.
+- Added a 2,002-file inert regression fixture, including a late high-severity indicator.
+- Updated the GitHub Marketplace and Packagist installation instructions; external adoption remains unverified.
+
 ## 1.4.0-beta.1 — Integration preview
 
 - Added a standalone read-only CLI for downstream projects with summary-only output by default and optional private JSON output.
