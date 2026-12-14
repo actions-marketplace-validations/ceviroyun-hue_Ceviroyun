@@ -6,6 +6,8 @@ source/directory trees you have permission to inspect.
 
 ## GitHub Actions
 
+[Install from GitHub Marketplace](https://github.com/marketplace/actions/ceviroyun-php-security-scanner).
+
 Add a workflow to your own PHP repository. Replace `REVIEWED_COMMIT_SHA` with
 a reviewed full commit SHA from the scanner repository.
 
@@ -45,13 +47,11 @@ A completed traversal may still have skipped files.
 fails on high or medium findings. Incomplete or capped scans fail regardless.
 Always independently review indicators and false positives.
 
-## Composer — install from GitHub
+## Composer — install from Packagist
 
-The project is Composer-ready, but not yet listed on Packagist. In a **trusted**
-PHP project, add its Git repository and install the development dependency:
+The beta is listed on [Packagist](https://packagist.org/packages/ceviroyun-hue/php-security-scanner). In a **trusted** PHP project, install the development dependency:
 
 ```sh
-composer config repositories.pss vcs https://github.com/ceviroyun-hue/Ceviroyun
 composer require --dev "ceviroyun-hue/php-security-scanner:1.4.0-beta.1"
 php vendor/bin/pss-scan . --fail-on=high
 ```
@@ -87,8 +87,10 @@ Başka PHP projesinin `.github/workflows/` dizinine yukarıdaki GitHub Actions
 çalıştırmaz, değiştirmez ve ağ üzerinden göndermez. Log yalnızca özet sayıları
 içerir; dosya yolları JSON seçeneğinde bulunur, özel tutulmalıdır.
 
-Composer kullanan projeler için yukarıdaki GitHub VCS kurulum komutları
-kullanılabilir. Packagist yayını henüz yapılmadı. cPanel paneli için Composer
+Composer kullanan projeler için yukarıdaki Packagist kurulum komutları
+kullanılabilir. cPanel paneli için Composer
 zorunlu değildir. Çıkış kodları: 0 eşik aşılmadı; 1 bulgu eşiği karşılandı;
 2 geçersiz kullanım, hata veya kısmi/sınırlandırılmış tarama. Atlanan
 dosyalar olabileceğinden temiz bir sonuç güvenlik garantisi değildir.
+
+[Community beta testing / Gönüllü beta testleri](https://github.com/ceviroyun-hue/Ceviroyun/issues/3): share reproducible results from authorized test projects, not private files or credentials. Independent adoption has not yet been verified.
